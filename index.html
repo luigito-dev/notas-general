@@ -1198,6 +1198,25 @@ body.vs-abierto{overflow:hidden}
 .sug-lado{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;color:rgba(255,255,255,.78);font:500 14px Inter,system-ui,sans-serif;padding:10px 12px;border-radius:10px;cursor:pointer;margin:6px 0 0;text-align:left}.sug-lado:hover{background:rgba(255,255,255,.08);color:#fff}
 @media(max-width:760px){.sug-lado{display:none!important}}
 </style>
+<style id="persCss">
+.area-lista{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.area-lista button{display:block;text-align:left;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}
+.area-lista button b{display:block;font-size:15px}.area-lista button small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.area-lista button.sel{border-color:var(--acento);background:var(--tinte)}
+.aviso-area{margin-top:12px;padding:10px 12px;border-radius:10px;background:#FEF3C7;color:#78350F;font-size:13px}
+.pers-area{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 14px;border-radius:12px;background:var(--tinte);margin-bottom:6px}
+.pl-lista{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.pl-fila{display:grid;gap:8px;align-items:center;background:var(--tinte);border-radius:12px;padding:8px}
+.pl-fila input,.pl-fila select{min-height:40px;font-size:14px;margin:0}
+.pl-ges{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto}.pl-ges .pl-ancho{grid-column:1/-1}
+.pl-mas summary{cursor:pointer;font-size:13px;color:var(--acento);font-weight:600;padding:2px 4px}.pl-mas input{display:block;width:100%;margin-top:6px!important;font-size:13px!important;min-height:36px!important}
+.pl-cat{grid-template-columns:44px minmax(0,1fr) auto auto}.pl-cat .tag{min-width:0}
+.pl-per{grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) 44px auto}
+.pl-fila input[type=color]{width:44px;height:40px;padding:2px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.pl-acc{display:flex;gap:4px}.pl-acc button{min-width:34px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
+.pl-acc button:disabled{opacity:.35;cursor:default}.pl-acc button.conf{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;min-width:70px}
+@media(max-width:560px){.pl-ges{grid-template-columns:minmax(0,1fr) auto}.pl-ges .pl-nom{grid-column:1/-1}.pl-cat .tag{display:none}.pl-cat{grid-template-columns:44px minmax(0,1fr) auto}.pl-per{grid-template-columns:minmax(0,1fr) 44px auto}.pl-per .pl-emo{grid-column:1/-1}}
+</style>
 </head>
 <body class="tema-pupr">
 <!--SPLASH-->
@@ -1309,7 +1328,7 @@ body.vs-abierto{overflow:hidden}
     <button data-tab="documentos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3.5" width="14" height="18" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11l1.5 1.5 3-3M8.5 16.5l1.5 1.5 3-3M15 12h1.5M15 17.5h1.5"/></svg>Documentos</button>
     <button data-tab="resumen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="11" width="4.5" height="10" rx="1"/><rect x="9.75" y="4" width="4.5" height="17" rx="1"/><rect x="16.5" y="8" width="4.5" height="13" rx="1"/></svg>Informes</button>
     <button data-tab="carpetas"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M1.5 20c0-4 3.4-6.5 7.5-6.5s7.5 2.5 7.5 6.5z"/><circle cx="17.5" cy="9" r="3"/><path d="M17.5 13.5c3 0 5.5 2 5.5 5.5h-5c0-2-.7-4-2.3-5.2.6-.2 1.2-.3 1.8-.3z"/></svg>Expedientes</button>
-    <button data-tab="plantillas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Plantillas</button>
+    <button data-tab="plantillas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.5"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.5"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.5"/></svg>Personalizar</button>
     <button data-tab="archivos"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 6.5A2.5 2.5 0 0 1 4.5 4h5l2 2.5h8A2.5 2.5 0 0 1 22 9v9.5a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5z"/></svg>Archivos</button>
     <button data-tab="config"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.4 13a7.5 7.5 0 0 0 0-2l2.1-1.6-2-3.5-2.5 1a7.4 7.4 0 0 0-1.7-1L15 3.3h-4l-.4 2.6a7.4 7.4 0 0 0-1.7 1l-2.5-1-2 3.5L6.6 11a7.5 7.5 0 0 0 0 2l-2.1 1.6 2 3.5 2.5-1c.5.4 1.1.7 1.7 1l.4 2.6h4l.4-2.6c.6-.3 1.2-.6 1.7-1l2.5 1 2-3.5zM13 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z" transform="translate(-1 0)"/></svg>Configuración</button>
     <button data-tab="ayuda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.3a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.3-2.7 4"/><path d="M12 17.6h.01" stroke-width="3"/></svg>Ayuda</button>
@@ -1528,6 +1547,7 @@ body.vs-abierto{overflow:hidden}
 
 <!-- ============ PLANTILLAS ============ -->
 <section class="tab" id="tab-plantillas">
+<div id="persCaja"></div>
 <div class="card">
   <h2>Modelo de nota</h2>
   <div class="row">
@@ -3101,7 +3121,7 @@ function resumenCorto(n){if(n.privada)return "Nota privada";const l=lineasDe(n.n
 function renderInicio(){
   if(!$("listaInicio"))return;
   const base=notasFiltradasInicio();const cuenta={todas:base.length};base.forEach(n=>{const c=categoriaDe(n);cuenta[c]=(cuenta[c]||0)+1});
-  $("cats").innerHTML=CATS.filter(([k])=>["todas","academica","seguimiento","reunion","plan"].includes(k)||cuenta[k]||INI.cat===k).map(([k,t])=>`<button data-cat="${k}" class="${INI.cat===k?"act":""}" aria-pressed="${INI.cat===k}">${t} (${cuenta[k]||0})</button>`).join("");
+  $("cats").innerHTML=CATS.filter(([k])=>(typeof catsSiempre==="function"?catsSiempre():["todas"]).includes(k)||cuenta[k]||INI.cat===k).map(([k,t])=>`<button data-cat="${k}" class="${INI.cat===k?"act":""}" aria-pressed="${INI.cat===k}">${t} (${cuenta[k]||0})</button>`).join("");
   $("chipDiaWrap").innerHTML=INI.dia?`<span class="chip-dia">Notas del ${esc(fechaCorta(INI.dia))}<button data-quitardia aria-label="Quitar filtro de fecha">×</button></span>`:"";
   const l=base.filter(n=>INI.cat==="todas"||categoriaDe(n)===INI.cat);
   const vis=l.slice(0,200);
@@ -3377,7 +3397,7 @@ if(cfg.diseno!==3){cfg.tema="pupr";cfg.modo="claro";cfg.diseno=3;LS.set("ng_cfg"
 
 
 // ================== INICIO ==================
-const TITULOS={nueva:"",historial:"Mis Notas",calendario:"Calendario",resumen:"Informes",documentos:"Documentos",carpetas:"Expedientes",plantillas:"Plantillas",archivos:"Archivos",config:"Configuración",ayuda:"Ayuda"};
+const TITULOS={nueva:"",historial:"Mis Notas",calendario:"Calendario",resumen:"Informes",documentos:"Documentos",carpetas:"Expedientes",plantillas:"Personalizar",archivos:"Archivos",config:"Configuración",ayuda:"Ayuda"};
 function encabezadoDe(t){
   const h=document.querySelector(".encabezado h1"),sub=document.querySelector(".encabezado .sub"),ra=document.querySelector(".encabezado .subraya");
   if(t==="inicio"){h.innerHTML='¡Hola, <span id="saludoNombre" role="button" tabindex="0" title="Toca para escribir tu nombre"></span>!';renderPerfil();sub.hidden=false;ra.style.display=""}
@@ -5380,7 +5400,7 @@ function bloqueHTML(b,r,i,n){const abierto=RP.abierto.has(b.id);
   const conf=abierto&&b.tipo!=="texto"?`<div class="rp-conf">${confHTML(b)}</div>`:"";
   const cuerpo=r.tipo==="texto"?`<textarea class="rp-txt" data-rptxt="${b.id}" rows="3" placeholder="Escribe aquí">${esc(b.texto||"")}</textarea>`:r.tipo==="total"?`<div class="rp-num"><b>${r.num}</b><span>${esc(r.titulo)}</span></div>`:tablaHTML(r,true);
   return `<section class="rp-b" data-rpb="${b.id}">${cab}${conf}${cuerpo}</section>`}
-function tablaHTML(r,ed){if(!r.filas.length)return `<div class="rp-vacio">No hay datos para este período.</div>`;const filas=r.filas.slice(0,ed?300:100000);
+function tablaHTML(r,ed){if(r&&r.cab&&typeof TL==="function")r=Object.assign({},r,{cab:r.cab.map(TL)});if(!r.filas.length)return `<div class="rp-vacio">No hay datos para este período.</div>`;const filas=r.filas.slice(0,ed?300:100000);
   return `<div class="rp-tw"><table class="rp-t"><thead><tr>${r.cab.map(c=>`<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${filas.map((f,i)=>`<tr>${f.map((v,j)=>{const k=ed&&r.ed&&r.ed[i]&&r.ed[i][j];return k?`<td contenteditable="true" data-rped="${esc(k)}" class="rp-ed-c">${esc(v)}</td>`:`<td>${esc(v)}</td>`}).join("")}</tr>`).join("")}</tbody>${r.pie?`<tfoot><tr>${r.pie.map(v=>`<td>${esc(v)}</td>`).join("")}</tr></tfoot>`:""}</table></div>${ed&&r.filas.length>300?`<div class="hint">Se muestran 300 de ${r.filas.length}. El Word, PDF y Excel los tienen todos.</div>`:""}${r.total!=null?`<div class="rp-tot">${r.total} ${r.total===1?"registro":"registros"}</div>`:""}`}
 function chips(lista,sel,attr,multi){return `<div class="rp-chips">${lista.map(([k,t])=>{const on=multi?sel.includes(k):sel===k;const ord=multi&&on?`<i>${sel.indexOf(k)+1}</i>`:"";return `<button type="button" class="sv-chip" ${attr}="${esc(k)}" aria-pressed="${on}">${ord}${esc(t)}</button>`}).join("")}</div>`}
 function confHTML(b){
@@ -5482,7 +5502,7 @@ function abrirSugerencia(){$("modal").querySelector(".caja").classList.remove("c
 const DOC_AZUL="0A1F4E",DOC_ROJO="E5112B";
 function datosEstHist(nombre,num,notas){const orden=notas.slice().sort((a,b)=>(a.fecha+(a.hora||"")).localeCompare(b.fecha+(b.hora||"")));
   let prog="";try{const inf=infoEstNota(orden[orden.length-1]||{estudiante:nombre,numero:num});prog=inf.prog?progLargo(inf.prog):""}catch(e){}
-  return {orden,campos:[["Estudiante",nombre||""],["ID",num||""],["Programa",prog],["Fecha de inicio",fechaDMA(orden[0]&&orden[0].fecha)]]}}
+  return {orden,campos:[[TL("Estudiante"),nombre||""],["ID",num||""],["Programa",prog],["Fecha de inicio",fechaDMA(orden[0]&&orden[0].fecha)]]}}
 // ---- Historial (pantalla, impresión y PDF) ----
 function htmlHistorialPlantilla(nombre,num,notas,ed){const {orden,campos}=datosEstHist(nombre,num,notas);const ini=cfg.iniciales||inicialesDe(cfg.nombre);
   const F="font-family:Inter,Aptos,Calibri,Arial,Helvetica,sans-serif";const td="padding:7px 9px;vertical-align:top;border-bottom:1px solid #E3E8EF";
@@ -5533,7 +5553,7 @@ function wTitulo(a,b,sub){return wPar(wRun(a,{sz:42,col:DOC_AZUL})+wRun(b,{sz:42
 function wFicha(campos){const c=campos.filter(x=>x[1]);if(!c.length)return "";
   const cel=([e,v])=>`<w:tc><w:tcPr><w:tcBorders><w:left w:val="single" w:sz="18" w:color="${DOC_ROJO}"/></w:tcBorders><w:shd w:val="clear" w:color="auto" w:fill="F4F6FA"/><w:tcMar><w:left w:w="140" w:type="dxa"/><w:top w:w="90" w:type="dxa"/><w:bottom w:w="90" w:type="dxa"/></w:tcMar></w:tcPr>${wPar(wRun(e,{sz:14,col:"6B7280",caps:true,sp:10}),{desp:0})}${wPar(wRun(v,{sz:21,b:true}),{desp:0})}</w:tc>`;
   const nc=Math.max(3,c.length),gw=Math.floor(10080/nc);const vac=Array.from({length:nc-c.length},()=>`<w:tc><w:tcPr><w:tcW w:w="${gw}" w:type="dxa"/></w:tcPr><w:p/></w:tc>`).join("");return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:insideV w:val="single" w:sz="24" w:color="FFFFFF"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${Array.from({length:nc},()=>`<w:gridCol w:w="${gw}"/>`).join("")}</w:tblGrid><w:tr>${c.map(cel).join("")}${vac}</w:tr></w:tbl>`+wPar("",{desp:160})}
-function wTabla(cab,filas,anchos,pie){const tw=10080;const W=anchos||cab.map(()=>Math.floor(tw/cab.length));
+function wTabla(cab,filas,anchos,pie){cab=cab.map(x=>typeof TL==="function"?TL(x):x);const tw=10080;const W=anchos||cab.map(()=>Math.floor(tw/cab.length));
   const cel=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.fondo?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fondo}"/>`:""}<w:tcMar><w:top w:w="70" w:type="dxa"/><w:bottom w:w="70" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tcMar></w:tcPr>${(Array.isArray(t)?t:[t]).map(x=>wPar(typeof x==="object"&&x&&x.r?x.r:wRun(x==null?"":String(x),{sz:19,b:o.b,col:o.col}),{desp:20,lin:264})).join("")}</w:tc>`;
   return `<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="DDE3EC"/><w:insideH w:val="single" w:sz="4" w:color="E3E8EF"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>
     <w:tr><w:trPr><w:tblHeader/></w:trPr>${cab.map((c,i)=>cel(c,W[i],{b:true,col:"FFFFFF",fondo:DOC_AZUL})).join("")}</w:tr>
@@ -5542,12 +5562,12 @@ async function plantillaNotasWord(est,num,notas){try{const {orden,campos}=datosE
   const filas=orden.map(n=>{const txt=String(n.cuerpo||"").split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean);const ad=(n.adendas||[]).map(a=>"Adenda ("+fechaDMA(String(a.fecha).slice(0,10))+"): "+a.texto);
     const parr=(n.curso?[{r:wRun("Curso: "+cursoTxt(n),{sz:19,b:true,col:DOC_AZUL})}]:[]).concat(txt,ad);return [fechaDMA(n.fecha),n.ini||ini,parr.length?parr:[""]]});
   for(let i=0;i<Math.max(2,8-orden.length);i++)filas.push(["","",""]);
-  const body=wTitulo("Notas de ","progreso","Historial del estudiante")+wFicha(campos)+wTabla(["Fecha","Iniciales","Anotaciones"],filas,[1500,1150,7430]);
+  const body=wTitulo("Notas de ","progreso",TL("Historial del estudiante"))+wFicha(campos)+wTabla(["Fecha","Iniciales","Anotaciones"],filas,[1500,1150,7430]);
   const out=await docxNotas(body);const nom=`Notas_de_Progreso_${String(est||num||"estudiante").replace(/[^\wáéíóúñÁÉÍÓÚÑ]+/g,"_")}.docx`;
   descargar(nom,out,"application/vnd.openxmlformats-officedocument.wordprocessingml.document");toast("Documento creado con "+orden.length+(orden.length===1?" nota":" notas"))}catch(e){console.error(e);toast("No se pudo crear el documento")}}
 // ---- Nota individual: Word e impresión con el mismo diseño ----
 async function word(d,cuerpo){if(!cuerpo){toast("No hay nota");return}try{const ix=(typeof infoExtraNota==="function")?infoExtraNota(d):{};
-  const campos=[["Estudiante",d.estudiante||""],["ID",d.numero||""],["Fecha",fechaLarga(d.fecha)],["Horario",horarioTxt(d)],["Gestión",d.tipoLabel],["Modalidad",modTxt(d)]];
+  const campos=[[TL("Estudiante"),d.estudiante||""],["ID",d.numero||""],["Fecha",fechaLarga(d.fecha)],["Horario",horarioTxt(d)],["Gestión",d.tipoLabel],["Modalidad",modTxt(d)]];
   const extra=[["Curso",cursoTxt(d)],["Programa",(typeof progLargo==="function"?progLargo(d.programa):d.programa)],["Año de estudio",ix.anio],["Servicios",ix.serv],["Acomodo razonable",ix.acom]].filter(x=>x[1]);
   const texto=(d.cuerpoHtml&&htmlATexto(d.cuerpoHtml)===String(cuerpo).trim())?htmlATexto(d.cuerpoHtml):String(cuerpo);
   const todos=campos.concat(extra).filter(x=>x[1]);let body=wTitulo("Nota de ","progreso","");for(let i=0;i<todos.length;i+=3)body+=wFicha(todos.slice(i,i+3)).replace(/<w:p><w:pPr><w:spacing w:before="0" w:after="160"[^]*?<\/w:p>$/,wPar("",{desp:60}));
@@ -5574,6 +5594,170 @@ async function informeAWord(inf){try{const res=calcInforme2(inf);
     else if(r.tipo==="total")body+=wFicha([[r.titulo,String(r.num)]]);
     else{body+=h2(r.titulo);body+=r.filas.length?wTabla(r.cab,r.filas,null,r.pie)+wPar("",{desp:60}):wTxt("No hay datos para este período.",{col:"777777"})}});
   const out=await docxNotas(body);descargar(nombreArch(inf,"docx"),out,"application/vnd.openxmlformats-officedocument.wordprocessingml.document");toast("Word descargado")}catch(e){console.error(e);toast("No se pudo crear el Word")}}
+</script>
+<script>
+// ===================== PERSONALIZAR: ÁREA DE TRABAJO, LISTAS Y VOCABULARIO =====================
+const PAL_COL=["#1F6FE5","#22C55E","#8B5CF6","#F59E0B","#0EA5E9","#EC4899","#EF4444","#14B8A6","#EAB308","#6366F1","#64748B","#F97316"];
+const EMOS_PER=[["🧑🏽","Persona"],["🙋🏽","Nuevo"],["🎓","Graduando"],["🏃🏽","Deportista"],["🚶🏽","Transferido"],["🦽","Accesibilidad"],["⚠️","Alerta"],["🌎","Internacional"],["🎖️","Veterano"],["👨‍👩‍👧","Familia"],["🧒🏽","Menor"],["👵🏽","Adulto mayor"],["⭐","Prioridad"],["🏠","Hogar"],["💼","Trabajo"],["📘","Estudios"],["❤️","Salud"],["✅","Cerrado"]];
+const TERMINOS={estudiante:["estudiante","estudiantes"],cliente:["cliente","clientes"],paciente:["paciente","pacientes"],participante:["participante","participantes"]};
+const EMO_BASE=EMO_TIPO.estudiante;
+function slugP(s){return sinAcento(String(s||"").toLowerCase()).replace(/[^a-z0-9]+/g,"_").replace(/^_|_$/g,"").slice(0,24)||"x"}
+function idNuevo(p){return p+Date.now().toString(36)+Math.floor(Math.random()*99)}
+function mezcla(hex,con,k){const h=String(hex||"#64748B").replace("#","");const a=[0,2,4].map(i=>parseInt(h.substr(i,2),16)||0),b=[0,2,4].map(i=>parseInt(con.substr(i,2),16));return "#"+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,"0")).join("")}
+// t: [nombre, categoría, palabras para reconocerla, frase de cierre, motivo]
+function mkTipos(l){const usados={};return l.map(([label,cat,claves,cierre,motivo])=>{let id=slugP(label);while(usados[id])id+="2";usados[id]=1;return {id,label,cat,claves:claves||"",cierre:cierre||"",motivo:motivo||""}})}
+function mkCats(l){return l.map(([id,label,color])=>({id,label,color}))}
+function mkPer(l){return l.map(([k,label,color,emo])=>({k,label,color,emo:emo||""}))}
+
+const UNIV_CLAVES={matricula:"matricul",plan:"degree audit, plan de estudio, cursos pendientes, graduacion, auditoria",acomodo:"acomodo",economica:"asistencia economica, beca, pell, fafsa, ayuda economica, prestamo",probatoria:"probatoria, progreso academico, suspension, apelacion",baja:"baja",cambio:"cambio de concentracion, cambio de programa, cambio de carrera",personal:"ansiedad, estres, emocional, personal, duelo, bienestar, familiar",incidente:"incidente, altercado, queja, situacion ocurrida",referido:"referid",seguimiento:"seguimiento",atleta:"atleta, elegibilidad, deport",documentos:"certificacion, carta, documento, transcripcion",excusa:"excusa, justificar ausencias, justificacion de ausencia"};
+const UNIV_CAT={matricula:"academica",academica:"academica",plan:"plan",probatoria:"plan",cambio:"plan",personal:"personal",economica:"economica",referido:"referido",seguimiento:"seguimiento",acomodo:"orientacion",atleta:"academica",documentos:"administrativa",excusa:"administrativa",baja:"administrativa",incidente:"personal"};
+
+const AREAS={
+ univ:{nombre:"Consejería universitaria",desc:"Matrícula, plan de estudios, asistencia económica, acomodos",termino:"estudiante",
+  tipos:TIPOS.filter(t=>t.id!=="otro"&&t.id!=="general").map(t=>({id:t.id,label:t.label,cat:UNIV_CAT[t.id]||"academica",claves:UNIV_CLAVES[t.id]||"",cierre:t.cierre||"",motivo:t.motivo||""})),
+  cats:mkCats([["academica","Académica","#1F6FE5"],["seguimiento","Seguimiento","#22C55E"],["reunion","Reunión","#8B5CF6"],["plan","Plan","#F59E0B"],["orientacion","Orientación","#0EA5E9"],["personal","Personal","#EC4899"],["crisis","Intervención en crisis","#EF4444"],["vocacional","Vocacional / carrera","#14B8A6"],["economica","Asistencia económica","#EAB308"],["referido","Referido","#6366F1"],["administrativa","Administrativa","#64748B"]]),
+  personas:TIPOS_EST.slice(1).map(x=>({k:x[0],label:x[1],color:x[3],emo:""})),
+  frases:FRASES_DEF.slice()},
+ escolar:{nombre:"Consejería escolar",desc:"Escuelas: conducta, asistencia, familia, vocacional",termino:"estudiante",
+  tipos:mkTipos([["Orientación académica","academica","notas, calificaciones, tareas, materias","","recibir orientación académica"],["Ajuste escolar","personal","ajuste, adaptacion, nuevo en la escuela","","atender su proceso de ajuste escolar"],["Conducta / disciplina","conducta","conducta, disciplina, suspension, pelea, falta","Se le orientó sobre las normas de convivencia escolar.","atender una situación de conducta"],["Asistencia / ausentismo","conducta","ausencia, ausentismo, tardanza, asistencia","Se le orientó sobre la importancia de la asistencia diaria.","atender asuntos de asistencia"],["Reunión con padres o encargados","familia","padre, madre, encargado, tutor, familia","","reunirse con el padre, madre o encargado"],["Consejería personal","personal","ansiedad, triste, emocional, estres, personal, duelo","Se le orientó sobre los servicios de apoyo disponibles en la escuela.","recibir servicios de consejería"],["Orientación vocacional","vocacional","vocacional, carrera, universidad, intereses","","recibir orientación vocacional"],["Acoso escolar","conducta","acoso, bullying, burla, amenaza","Se documenta la situación para fines de seguimiento.","atender una situación de acoso escolar"],["Referido","referido","referid","","ser atendido como parte de un proceso de referido"],["Seguimiento","seguimiento","seguimiento","","dar seguimiento a gestiones previas"],["Plan de servicios / acomodos","academica","acomodo, plan 504, educacion especial, pei","","revisar su plan de servicios"]]),
+  cats:mkCats([["academica","Académica","#1F6FE5"],["conducta","Conducta","#F97316"],["personal","Personal","#EC4899"],["familia","Familia","#8B5CF6"],["vocacional","Vocacional","#14B8A6"],["seguimiento","Seguimiento","#22C55E"],["referido","Referido","#6366F1"]]),
+  personas:mkPer([["edesp","Educación especial","#0369A1","🦽"],["nuevo","Nuevo ingreso","#B45309","🙋🏽"],["riesgo","Riesgo académico","#C2410C","⚠️"],["transferido","Transferido","#6D28D9","🚶🏽"],["graduando","Grado de transición","#312E81","🎓"]]),
+  frases:["Reunión con encargado | se realizó reunión con el padre, madre o encargado","Hábitos de estudio | trabajamos hábitos de estudio","Manejo de emociones | trabajamos el manejo de emociones","Resolución de conflictos | trabajamos estrategias de resolución de conflictos","Orientación vocacional | ofrecí orientación vocacional","Referido a Trabajo Social | referid@ a Trabajo Social","Referido a Psicología | referid@ a Psicología","Se mostró receptiv@ | se mostró receptiv@ a la orientación","Contacto con el encargado | se acordó mantener comunicación con el encargado","Próxima cita en 1 semana | próxima cita en 1 semana"]},
+ salud:{nombre:"Salud / Terapias",desc:"Terapias, evaluaciones, planes de tratamiento",termino:"paciente",
+  tipos:mkTipos([["Evaluación inicial","evaluacion","evaluacion inicial, primera cita, admision","","realizar su evaluación inicial"],["Sesión de terapia","terapia","sesion, terapia, ejercicios","","recibir su sesión de terapia"],["Seguimiento","seguimiento","seguimiento","","dar seguimiento a su plan de tratamiento"],["Reevaluación","evaluacion","reevaluacion, progreso","","realizar una reevaluación"],["Orientación a familia o cuidador","familia","familia, cuidador, madre, padre, esposo, esposa","","ofrecer orientación a su familia o cuidador"],["Coordinación de servicios","coordinacion","coordinacion, medico, aseguradora, plan medico","","coordinar servicios"],["Referido","coordinacion","referid","","ser atendido como parte de un proceso de referido"],["Situación urgente","crisis","crisis, urgente, emergencia","Se documenta la situación para fines de seguimiento.","atender una situación urgente"],["Alta / cierre","seguimiento","alta, cierre, termino","Se le orientó sobre las recomendaciones a seguir tras el alta.","completar su proceso de alta"],["No se presentó / canceló","seguimiento","no se presento, cancelo, ausente","","documentar una cita no atendida"]]),
+  cats:mkCats([["evaluacion","Evaluación","#1F6FE5"],["terapia","Terapia","#14B8A6"],["seguimiento","Seguimiento","#22C55E"],["familia","Familia","#8B5CF6"],["coordinacion","Coordinación","#F59E0B"],["crisis","Urgente","#EF4444"]]),
+  personas:mkPer([["nuevo","Nuevo","#B45309","🙋🏽"],["pediatrico","Pediátrico","#0369A1","🧒🏽"],["mayor","Adulto mayor","#6D28D9","👵🏽"],["prioridad","Alta prioridad","#C2410C","⭐"],["alta","Dado de alta","#15803D","✅"]]),
+  frases:["Objetivos del plan | se trabajaron los objetivos del plan de tratamiento","Ejercicios para el hogar | se asignaron ejercicios para el hogar","Orientación al cuidador | se ofreció orientación al familiar o cuidador","Técnicas de relajación | se practicaron técnicas de relajación","Mostró progreso | mostró progreso en los objetivos trabajados","Toleró la sesión | toleró adecuadamente la sesión","Referido al médico | referid@ a su médico primario","Continuar el plan | se recomienda continuar el plan de tratamiento","Próxima sesión en 1 semana | próxima sesión en 1 semana"]},
+ social:{nombre:"Trabajo social",desc:"Casos, visitas al hogar, beneficios, coordinación",termino:"participante",
+  tipos:mkTipos([["Entrevista inicial","evaluacion","entrevista inicial, admision, primera vez","","realizar su entrevista inicial"],["Visita al hogar","visita","visita, hogar, residencia","","recibir una visita al hogar"],["Seguimiento","seguimiento","seguimiento, llamada","","dar seguimiento a su caso"],["Coordinación de servicios","coordinacion","coordinacion, agencia, servicios","","coordinar servicios"],["Orientación sobre beneficios","beneficios","beneficio, ayuda, pan, vivienda, seguro, cupones","","recibir orientación sobre beneficios"],["Intervención en crisis","crisis","crisis, urgente, emergencia, violencia","Se documenta la situación para fines de seguimiento.","atender una situación de crisis"],["Referido","coordinacion","referid","","ser atendido como parte de un proceso de referido"],["Reunión de equipo","coordinacion","reunion, equipo, caso","","discutir su caso en reunión de equipo"],["Gestión de documentos","coordinacion","documento, certificado, formulario, solicitud","","gestionar documentos"],["Cierre de caso","cierre","cierre, cerrar caso","Se le orientó sobre cómo solicitar servicios nuevamente de ser necesario.","completar el cierre de su caso"]]),
+  cats:mkCats([["evaluacion","Evaluación","#1F6FE5"],["visita","Visita","#14B8A6"],["coordinacion","Coordinación","#F59E0B"],["beneficios","Beneficios","#EAB308"],["crisis","Crisis","#EF4444"],["seguimiento","Seguimiento","#22C55E"],["cierre","Cierre","#64748B"]]),
+  personas:mkPer([["nuevo","Caso nuevo","#B45309","🙋🏽"],["familia","Familia","#6D28D9","👨‍👩‍👧"],["menor","Menor","#0369A1","🧒🏽"],["mayor","Adulto mayor","#334155","👵🏽"],["prioridad","Alta prioridad","#C2410C","⭐"]]),
+  frases:["Coordinación de servicios | se coordinaron servicios con la agencia correspondiente","Orientación sobre beneficios | se ofreció orientación sobre los beneficios disponibles","Visita al hogar | se realizó visita al hogar","Llamada de seguimiento | se realizó llamada de seguimiento","Plan de servicios | se revisó el plan de servicios","Referido a vivienda | referid@ a programa de vivienda","Referido a salud mental | referid@ a servicios de salud mental","Entregó documentos | entregó los documentos solicitados","Próximo contacto en 2 semanas | próximo contacto en 2 semanas"]},
+ blanco:{nombre:"Empezar en blanco",desc:"Listas vacías para armarlas a tu manera",termino:"cliente",tipos:[],cats:mkCats([["general","General","#1F6FE5"]]),personas:[],frases:[]}
+};
+const TIPOS_ORIG_UNIV=TIPOS.map(t=>Object.assign({},t));
+
+function perfilDeArea(a,term){const A=AREAS[a]||AREAS.univ;return {area:a in AREAS?a:"univ",termino:term||A.termino,grafica:"cat",tipos:JSON.parse(JSON.stringify(A.tipos)),cats:JSON.parse(JSON.stringify(A.cats)),personas:JSON.parse(JSON.stringify(A.personas))}}
+let PERFIL=LS.get("ng_perfil",null)||perfilDeArea("univ");
+function guardarPerfil(){LS.set("ng_perfil",PERFIL)}
+
+// ---- Palabra para la persona atendida (estudiante, cliente, paciente, participante) ----
+function TERM(){return TERMINOS[PERFIL.termino]||TERMINOS.estudiante}
+function T(s){if(!s||PERFIL.termino==="estudiante")return s;const [si,pl]=TERM();return String(s).replace(/\b(estudiante)(s?)\b/gi,(m,w,p)=>{let r=p?pl:si;if(m===m.toUpperCase())return r.toUpperCase();if(m[0]==="E")return r[0].toUpperCase()+r.slice(1);return r})}
+function TL(s){return T(s)}
+art=function(g,may){const w=TERM()[0];const a=g==="f"?"la "+w:g==="n"?"el/la "+w:"el "+w;return may?a[0].toUpperCase()+a.slice(1):a};
+le=function(g){const w=TERM()[0];return g==="f"?"La "+w:g==="n"?"El/la "+w:"El "+w};
+{const _rp=redactarPIRP;redactarPIRP=function(d){return T(_rp(d))};
+ const _rpl=redactarPlantilla;redactarPlantilla=function(d){return T(_rpl(d))};
+ const _ria=redactarIA;redactarIA=async function(d){return T(await _ria(d))}}
+const T_SALTAR='[contenteditable="true"],textarea,script,style,[data-hed],.cuerpo,#resultado,#nota,.no-term';
+function tDom(root){if(PERFIL.termino==="estudiante"||!root)return;
+  if(root.nodeType===3){const p=root.parentElement;if(p&&!p.closest(T_SALTAR)&&/studiante/i.test(root.nodeValue))root.nodeValue=T(root.nodeValue);return}
+  if(root.nodeType!==1||root.closest(T_SALTAR))return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;const l=[];while(n=w.nextNode())if(/studiante/i.test(n.nodeValue))l.push(n);
+  l.forEach(x=>{const p=x.parentElement;if(p&&!p.closest(T_SALTAR))x.nodeValue=T(x.nodeValue)});
+  [root,...root.querySelectorAll("[placeholder],[title],[aria-label]")].forEach(e=>{if(!e.getAttribute)return;["placeholder","title","aria-label"].forEach(a=>{const v=e.getAttribute(a);if(v&&/studiante/i.test(v))e.setAttribute(a,T(v))})})}
+new MutationObserver(ms=>{if(PERFIL.termino==="estudiante")return;ms.forEach(m=>m.addedNodes.forEach(tDom))}).observe(document.body,{childList:true,subtree:true});
+
+// ---- Aplicar el perfil a las listas de la app ----
+function regexClaves(c){const w=String(c||"").split(",").map(x=>sinAcento(x.trim().toLowerCase())).filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+"));return w.length?new RegExp("(^|[^a-z0-9])("+w.join("|")+")"):null}
+function catsSiempre(){return ["todas"].concat(PERFIL.cats.slice(0,4).map(c=>c.id))}
+function aplicarPerfil(){
+  const term=TERM()[0];
+  TIPOS.splice(0,TIPOS.length,...PERFIL.tipos.map(t=>({id:t.id,label:t.label,motivo:t.motivo||("atender asuntos relacionados con "+t.label.toLowerCase()),cierre:t.cierre||""})),
+    {id:"otro",label:"Otro (especificar)",motivo:"",cierre:""},{id:"general",label:"Atención al "+term,motivo:"",cierre:"",oculto:true});
+  DETECTAR.splice(0,DETECTAR.length,...PERFIL.tipos.map(t=>[t.id,regexClaves(t.claves)]).filter(x=>x[1]));
+  Object.keys(CAT_TXT).forEach(k=>delete CAT_TXT[k]);Object.keys(CAT_COLOR).forEach(k=>delete CAT_COLOR[k]);
+  PERFIL.cats.forEach(c=>{CAT_TXT[c.id]=c.label;CAT_COLOR[c.id]=c.color});
+  CATS.splice(0,CATS.length,["todas","Todas"],...PERFIL.cats.map(c=>[c.id,c.label]));
+  let st=document.getElementById("catEstilos");if(!st){st=document.createElement("style");st.id="catEstilos";document.head.appendChild(st)}
+  st.textContent=PERFIL.cats.map(c=>`.tag.tag.${c.id}{background:${mezcla(c.color,"FFFFFF",.84)};color:${mezcla(c.color,"000000",.3)}}body.oscuro .tag.tag.${c.id}{background:${mezcla(c.color,"000000",.7)};color:${mezcla(c.color,"FFFFFF",.4)}}`).join("");
+  const Term=term[0].toUpperCase()+term.slice(1);
+  TIPOS_EST.splice(0,TIPOS_EST.length,["estudiante",Term,"#DBEAFE","#1D4ED8","",""],...PERFIL.personas.map(p=>[p.k,p.label,mezcla(p.color,"FFFFFF",.84),mezcla(p.color,"000000",.15),"",p.label]));
+  EMO_TIPO.estudiante=PERFIL.termino==="estudiante"?EMO_BASE:(g=>_per(g));
+  PERFIL.personas.forEach(p=>{if(p.emo)EMO_TIPO[p.k]=()=>p.emo});
+  const A=AREAS[PERFIL.area]||AREAS.univ;FRASES_DEF.splice(0,FRASES_DEF.length,...A.frases);
+  try{const v=$("tipo").value;$("tipo").innerHTML='<option value="auto">Detectar automáticamente</option>'+TIPOS.filter(t=>!t.oculto).map(t=>`<option value="${esc(t.id)}">${esc(t.label)}</option>`).join("");if([...$("tipo").options].some(o=>o.value===v))$("tipo").value=v}catch(e){}
+  try{const v=$("categoriaSel").value;$("categoriaSel").innerHTML='<option value="">Automática</option>'+PERFIL.cats.map(c=>`<option value="${esc(c.id)}">${esc(c.label)}</option>`).join("");if([...$("categoriaSel").options].some(o=>o.value===v))$("categoriaSel").value=v}catch(e){}
+  ["renderFrases","renderFrasesEd","renderInicio","renderResumenMini"].forEach(f=>{try{window[f]()}catch(e){}});
+  try{renderPersonalizar()}catch(e){}
+  tDom(document.body);
+}
+function categoriaDe(n){const ids=PERFIL.cats.map(c=>c.id);if(n.categoria&&ids.includes(n.categoria))return n.categoria;
+  const t=PERFIL.tipos.find(x=>x.id===n.tipoId);if(t&&t.cat&&ids.includes(t.cat))return t.cat;
+  if(n.refId&&ids.includes("seguimiento"))return "seguimiento";return ids[0]||"general"}
+
+// ---- Gráfica de inicio: por categoría, gestión o modalidad ----
+function renderResumenMini(){
+  const hoy=new Date(),m=isoDe(hoy).slice(0,7),pm=isoDe(new Date(hoy.getFullYear(),hoy.getMonth()-1,1)).slice(0,7);
+  const notas=LS.get("ng_notas",[]);const este=notas.filter(n=>(n.fecha||"").startsWith(m)),ant=notas.filter(n=>(n.fecha||"").startsWith(pm)).length;
+  $("resNum").textContent=este.length;const d=este.length-ant;
+  $("resDelta").textContent=d>0?"↑+"+d:d<0?"↓"+d:"";$("resDelta").className="d"+(d<0?" baja":"");$("resDelta").title=`Mes anterior: ${ant}`;
+  const modo=PERFIL.grafica||"cat";const c={},col={},txt={};
+  este.forEach(n=>{let k,t;if(modo==="ges"){k=n.tipoLabel||"Sin gestión";t=k}else if(modo==="mod"){k=modTxt(n)||"Presencial";t=k}else{k=categoriaDe(n);t=CAT_TXT[k]||k;col[k]=CAT_COLOR[k]}c[k]=(c[k]||0)+1;txt[k]=t});
+  Object.keys(c).forEach((k,i)=>{if(!col[k])col[k]=PAL_COL[i%PAL_COL.length]});
+  const tot=este.length,R=22,C=2*Math.PI*R;let off=0;const nom={cat:"categoría",ges:"tipo de gestión",mod:"modalidad"}[modo];
+  const arcos=tot?Object.entries(c).map(([k,v])=>{const len=v/tot*C;const s=`<circle cx="32" cy="32" r="${R}" fill="none" stroke="${col[k]}" stroke-width="11" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 32 32)"><title>${esc(txt[k])}: ${v}</title></circle>`;off+=len;return s}).join(""):`<circle cx="32" cy="32" r="${R}" fill="none" stroke="#E5E7EB" stroke-width="11"/>`;
+  $("resDona").innerHTML=`<svg width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Notas del mes por ${nom}">${arcos}</svg>`;
+}
+
+// ---- Elegir área (primera vez o al cambiar) ----
+function modalArea(cambio){let sel=cambio?PERFIL.area:"univ",term=cambio?PERFIL.termino:AREAS.univ.termino;
+  const pintar=()=>{$("modalCont").innerHTML=`<h3>${cambio?"Cambiar de área":"¿En qué área trabajas?"}</h3>
+  <div class="hint">La app prepara tus frases, tipos de gestión, categorías y tipos de persona según tu área. Después puedes cambiarlos todos en Personalizar.</div>
+  <div class="area-lista">${Object.entries(AREAS).map(([k,a])=>`<button type="button" data-area="${k}" class="${k===sel?"sel":""}" aria-pressed="${k===sel}"><b>${esc(a.nombre)}</b><small>${esc(a.desc)}</small></button>`).join("")}</div>
+  <label for="areaTerm">¿Cómo llamas a las personas que atiendes?</label>
+  <select id="areaTerm">${Object.keys(TERMINOS).map(k=>`<option value="${k}"${k===term?" selected":""}>${k[0].toUpperCase()+k.slice(1)}</option>`).join("")}</select>
+  ${cambio?`<div class="aviso-area">Tus frases, tipos de gestión, categorías y tipos de persona se reemplazan por los del área nueva. Tus notas no cambian.</div>`:""}
+  <div class="btns"><button class="btn" id="areaOk">${cambio?"Cambiar":"Empezar"}</button>${cambio?`<button class="btn sec" onclick="cerrarModal()">Cancelar</button>`:""}</div>`;
+  $("modalCont").querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>{sel=b.dataset.area;term=AREAS[sel].termino;pintar()});
+  $("areaTerm").onchange=e=>{term=e.target.value};
+  $("areaOk").onclick=()=>{const g=PERFIL.grafica,tAnt=PERFIL.termino;PERFIL=perfilDeArea(sel,term);PERFIL.grafica=g||"cat";guardarPerfil();
+    if(cambio||sel!=="univ"){cfg.frases=null;LS.set("ng_cfg",cfg)}
+    cerrarModal();if(tAnt!==term&&tAnt!=="estudiante"){location.reload();return}aplicarPerfil();toast("Listo: "+AREAS[sel].nombre)}};
+  pintar();$("modal").hidden=false}
+(function primeraVez(){if(LS.get("ng_perfil",null))return;let n=0;const t=setInterval(()=>{n++;if(n>120){clearInterval(t);return}
+  if($("modal").hidden&&LS.get("ng_aviso",null)&&((cfg.nombre||"").trim()||LS.get("ng_pidioNombre",false))){clearInterval(t);modalArea(false)}},1000)})();
+
+// ---- Pantalla Personalizar ----
+function renderPersonalizar(){const el=$("persCaja");if(!el)return;const A=AREAS[PERFIL.area]||AREAS.univ;
+  el.innerHTML=`<div class="card"><h2>Tu área de trabajo</h2>
+   <div class="pers-area"><div><b>${esc(A.nombre)}</b><div class="hint" style="margin:2px 0 0">${esc(A.desc)}</div></div><button type="button" class="btn sec" id="persCambiarArea">Cambiar de área</button></div>
+   <div class="row"><div><label for="persTerm">Las personas que atiendo son</label><select id="persTerm">${Object.keys(TERMINOS).map(k=>`<option value="${k}"${k===PERFIL.termino?" selected":""}>${TERMINOS[k][1][0].toUpperCase()+TERMINOS[k][1].slice(1)}</option>`).join("")}</select></div>
+   <div><label for="persGraf">La gráfica de inicio muestra</label><select id="persGraf">${[["cat","Categorías"],["ges","Tipos de gestión"],["mod","Modalidad"]].map(([k,t])=>`<option value="${k}"${k===(PERFIL.grafica||"cat")?" selected":""}>${t}</option>`).join("")}</select></div></div></div>
+  <div class="card"><h2>Tipos de gestión</h2><div class="hint" style="margin-top:-6px">Aparecen al escribir una nota. Las <b>palabras para reconocerla</b> ayudan a la app a escoger el tipo sola (sepáralas con coma). La frase de cierre es opcional.</div>
+   <div class="pl-lista">${PERFIL.tipos.map((t,i)=>`<div class="pl-fila pl-ges" data-k="tipos" data-i="${i}"><input class="pl-nom" data-f="label" value="${esc(t.label)}" aria-label="Nombre"><select data-f="cat" aria-label="Categoría">${PERFIL.cats.map(c=>`<option value="${esc(c.id)}"${c.id===t.cat?" selected":""}>${esc(c.label)}</option>`).join("")}</select>${botonesFila(i,PERFIL.tipos.length)}<details class="pl-ancho pl-mas"${PL_AB.has(t.id)?" open":""} data-id="${esc(t.id)}"><summary>Palabras para reconocerla y frase de cierre</summary><input data-f="claves" value="${esc(t.claves)}" placeholder="Palabras para reconocerla, ej. beca, ayuda" aria-label="Palabras para reconocerla"><input data-f="cierre" value="${esc(t.cierre)}" placeholder="Frase de cierre (opcional)" aria-label="Frase de cierre"></details></div>`).join("")||`<div class="hint">Todavía no tienes tipos de gestión.</div>`}</div>
+   <button type="button" class="btn sec" data-pladd="tipos" style="margin-top:10px">＋ Añadir tipo de gestión</button></div>
+  <div class="card"><h2>Categorías</h2><div class="hint" style="margin-top:-6px">Agrupan tus notas en Mis Notas y en la gráfica. Toca el color para cambiarlo.</div>
+   <div class="pl-lista">${PERFIL.cats.map((c,i)=>`<div class="pl-fila pl-cat" data-k="cats" data-i="${i}"><input type="color" data-f="color" value="${esc(c.color)}" aria-label="Color"><input class="pl-nom" data-f="label" value="${esc(c.label)}" aria-label="Nombre"><span class="tag ${esc(c.id)}">${esc(c.label)}</span>${botonesFila(i,PERFIL.cats.length,PERFIL.cats.length<2)}</div>`).join("")}</div>
+   <button type="button" class="btn sec" data-pladd="cats" style="margin-top:10px">＋ Añadir categoría</button></div>
+  <div class="card"><h2>Tipos de persona</h2><div class="hint" style="margin-top:-6px">Se escogen en el expediente de cada persona. "${esc(TIPOS_EST[0][1])}" es el tipo normal y siempre está.</div>
+   <div class="pl-lista">${PERFIL.personas.map((p,i)=>`<div class="pl-fila pl-per" data-k="personas" data-i="${i}"><select data-f="emo" class="pl-emo" aria-label="Dibujo">${(p.emo?[]:[["","Actual"]]).concat(EMOS_PER).map(([e,t])=>`<option value="${e}"${e===p.emo?" selected":""}>${e?e+" "+t:t}</option>`).join("")}</select><input class="pl-nom" data-f="label" value="${esc(p.label)}" aria-label="Nombre"><input type="color" data-f="color" value="${esc(p.color)}" aria-label="Color">${botonesFila(i,PERFIL.personas.length)}</div>`).join("")||`<div class="hint">Todavía no tienes tipos de persona.</div>`}</div>
+   <button type="button" class="btn sec" data-pladd="personas" style="margin-top:10px">＋ Añadir tipo de persona</button></div>`;
+  tDom(el);
+}
+const PL_AB=new Set();document.addEventListener("toggle",e=>{const d=e.target;if(d.classList&&d.classList.contains("pl-mas")){d.open?PL_AB.add(d.dataset.id):PL_AB.delete(d.dataset.id)}},true);
+function botonesFila(i,n,sinBorrar){return `<span class="pl-acc"><button type="button" data-plsub aria-label="Subir" ${i===0?"disabled":""}>↑</button><button type="button" data-plbaj aria-label="Bajar" ${i===n-1?"disabled":""}>↓</button>${sinBorrar?"":`<button type="button" data-pldel aria-label="Quitar">✕</button>`}</span>`}
+function cambioPerfil(msg){guardarPerfil();aplicarPerfil();if(msg)toast(msg)}
+document.addEventListener("change",e=>{const f=e.target.closest&&e.target.closest(".pl-fila");
+  if(e.target.id==="persTerm"){const ant=PERFIL.termino;PERFIL.termino=e.target.value;guardarPerfil();if(ant!=="estudiante"){location.reload();return}aplicarPerfil();toast("Guardado");return}
+  if(e.target.id==="persGraf"){PERFIL.grafica=e.target.value;cambioPerfil("Guardado");return}
+  if(!f||!e.target.dataset.f)return;const l=PERFIL[f.dataset.k],it=l[+f.dataset.i];let v=e.target.value;
+  if(e.target.dataset.f==="label"){v=v.trim();if(!v){toast("El nombre no puede quedar vacío");renderPersonalizar();return}}
+  it[e.target.dataset.f]=v;cambioPerfil("Guardado")});
+document.addEventListener("click",e=>{if(!e.target.closest)return;
+  if(e.target.closest("#persCambiarArea")){modalArea(true);return}
+  const add=e.target.closest("[data-pladd]");if(add){const k=add.dataset.pladd;
+    if(k==="tipos")PERFIL.tipos.push({id:idNuevo("g"),label:"Nuevo tipo",cat:(PERFIL.cats[0]||{}).id||"",claves:"",cierre:"",motivo:""});
+    if(k==="cats")PERFIL.cats.push({id:idNuevo("c"),label:"Nueva categoría",color:PAL_COL[PERFIL.cats.length%PAL_COL.length]});
+    if(k==="personas")PERFIL.personas.push({k:idNuevo("p"),label:"Nuevo tipo",color:PAL_COL[PERFIL.personas.length%PAL_COL.length],emo:"🧑🏽"});
+    cambioPerfil();const fs=$("persCaja").querySelectorAll(`.pl-fila[data-k="${k}"] .pl-nom`);const u=fs[fs.length-1];if(u){u.focus();u.select()}return}
+  const f=e.target.closest(".pl-fila");if(!f)return;const l=PERFIL[f.dataset.k],i=+f.dataset.i;
+  if(e.target.closest("[data-plsub]")&&i>0){[l[i-1],l[i]]=[l[i],l[i-1]];cambioPerfil()}
+  if(e.target.closest("[data-plbaj]")&&i<l.length-1){[l[i+1],l[i]]=[l[i],l[i+1]];cambioPerfil()}
+  const d=e.target.closest("[data-pldel]");if(d){if(d.dataset.ok!=="1"){d.dataset.ok="1";d.textContent="¿Quitar?";d.classList.add("conf");setTimeout(()=>{if(d.isConnected){d.dataset.ok="";d.textContent="✕";d.classList.remove("conf")}},3000);return}
+    l.splice(i,1);cambioPerfil("Quitado")}});
+setTimeout(aplicarPerfil,0);
 </script>
 </body>
 </html>
