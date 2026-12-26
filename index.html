@@ -1224,6 +1224,7 @@ body:not(.modo-acomodo) label:has(+#arAcomC),body:not(.modo-acomodo) #arAcomC,bo
 body.modo-acomodo .chip-area .ca-pt{background:#E5112B}
 .tour-pasos{display:flex;gap:6px;margin-bottom:10px}.tour-pasos span{width:22px;height:4px;border-radius:2px;background:var(--line)}.tour-pasos span.act{background:var(--acento)}.tour-tx{line-height:1.55;margin:6px 0 4px}
 body:not(.area-univ) label[for=nnAnio],body:not(.area-univ) #nnAnio,body:not(.area-univ) label[for=arAnio],body:not(.area-univ) #arAnio,body:not(.area-univ) label[for=xdAnio],body:not(.area-univ) #xdAnio,body:not(.area-univ) label[for=qsAnio],body:not(.area-univ) #qsAnio,body:not(.area-univ) label[for=xdAnIng],body:not(.area-univ) #xdAnIng,body:not(.area-univ) #xlAnio{display:none!important}
+.ej-caja{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;padding:12px 14px;border-radius:12px;border:1px dashed var(--line)}
 </style>
 </head>
 <body class="tema-pupr">
@@ -1251,11 +1252,11 @@ body:not(.area-univ) label[for=nnAnio],body:not(.area-univ) #nnAnio,body:not(.ar
  <defs>
   <linearGradient id="spFondo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D3C7C"/><stop offset="1" stop-color="#0A1D4C"/></linearGradient>
   <linearGradient id="spMadera" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD15A"/><stop offset=".5" stop-color="#F9BF2A"/><stop offset="1" stop-color="#E9A615"/></linearGradient>
-  <clipPath id="spClipN"><rect x="200" y="116" width="182" height="274" rx="12"/></clipPath>
+  <clipPath id="spClipN"><rect x="144" y="116" width="238" height="274" rx="12"/></clipPath>
  </defs>
  <g class="sp-icono">
   <rect x="0" y="0" width="512" height="512" rx="104" fill="url(#spFondo)"/>
-  <g clip-path="url(#spClipN)"><path id="spTrazo" d="M236 80 L352 420 L352 60" fill="none" stroke="#fff" stroke-width="62" stroke-linejoin="miter"/></g>
+  <g clip-path="url(#spClipN)"><path id="spTrazo" d="M175 400 L175 116 L352 390 L352 116" fill="none" stroke="#fff" stroke-width="62" stroke-linejoin="miter" stroke-miterlimit="10"/></g>
   <circle class="sp-punto" cx="418" cy="368" r="25" fill="#E5112B"/>
   <g stroke="#F9BF2A" stroke-width="12" stroke-linecap="round" fill="none">
    <path class="sp-chispa" d="M106 68 L124 102"/><path class="sp-chispa" d="M74 108 L108 124"/><path class="sp-chispa" d="M66 160 L108 158"/>
@@ -1285,13 +1286,13 @@ body:not(.area-univ) label[for=nnAnio],body:not(.area-univ) #nnAnio,body:not(.ar
  const lap=document.getElementById("spLapiz"),tr=document.getElementById("spTrazo"),punto=sp.querySelector(".sp-punto");
  const L=tr.getTotalLength();tr.style.strokeDasharray=L;tr.style.strokeDashoffset=L;
  // largo útil del trazo (lo que queda dentro del recorte)
- const ini=L*0.11,fin=L*0.93;
+ const ini=L*0.012,fin=L;
  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
  const pon=(x,y,rot)=>lap.setAttribute("transform",`translate(${x} ${y}) rotate(${rot})`);
  const FINAL={x:175,y:410,r:0};const pt=l=>tr.getPointAtLength(l);
  const t0=performance.now();let hecho=false;
  // fases (ms)
- const F={entra:[0,350],escribe:[350,1250],alPunto:[1250,1600],toca:[1600,1780],vuelve:[1780,2250]};
+ const F={entra:[0,350],escribe:[350,1500],alPunto:[1500,1850],toca:[1850,2030],vuelve:[2030,2500]};
  const p0=pt(ini);const fuera={x:520,y:560,r:35};
  function paso(now){const t=now-t0;let x,y,r;
   const fase=(a)=>Math.min(1,Math.max(0,(t-a[0])/(a[1]-a[0])));
@@ -3567,7 +3568,7 @@ document.addEventListener("click",e=>{
   if(e.target.closest&&e.target.closest("#agendaNueva"))modalCita(null,isoDe(new Date()));
 });
 // ===== 3. Aviso de respaldo =====
-function renderAvisoResp(){const el=$("avisoResp");if(!el)return;const ns=LS.get("ng_notas",[]);const ult=LS.get("ng_ultRespaldo",""),pos=LS.get("ng_respPosponer","");const hoy=isoDe(new Date());
+function renderAvisoResp(){const el=$("avisoResp");if(!el)return;const ns=LS.get("ng_notas",[]).filter(n=>!n.ejemplo);const ult=LS.get("ng_ultRespaldo",""),pos=LS.get("ng_respPosponer","");const hoy=isoDe(new Date());
   let dias=null,mostrar=false;
   if(ult){dias=Math.round((new Date(hoy+"T12:00")-new Date(ult+"T12:00"))/864e5);mostrar=dias>=14&&ns.length>0}
   else{const prim=ns.reduce((m,n)=>{const f=(n.creado||"").slice(0,10)||n.fecha||hoy;return f<m?f:m},hoy);mostrar=ns.length>=5||(ns.length>0&&(new Date(hoy+"T12:00")-new Date(prim+"T12:00"))/864e5>=7)}
@@ -5872,7 +5873,7 @@ function vocDom(root){const w=vocProg()[1];if(w==="Programa"||!root)return;const
   if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||root.closest('[contenteditable="true"],textarea,script,style'))return;
   const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(/rograma/.test(n.nodeValue))fix(n);
   root.querySelectorAll('[aria-label="Programa"]').forEach(e=>e.setAttribute("aria-label",w));
-  root.querySelectorAll("option").forEach(o=>{if(o.textContent==="Todos los programas")o.textContent="Todos";if(o.textContent==="Escoge el programa")o.textContent="Escoge"})}
+  root.querySelectorAll("option").forEach(o=>{if(o.textContent==="Todos los programas")o.textContent="Todos";if(/^Escoger programa/.test(o.textContent))o.textContent="Escoger "+w.toLowerCase()+"…"})}
 new MutationObserver(ms=>{if(vocProg()[1]==="Programa")return;ms.forEach(m=>m.addedNodes.forEach(vocDom))}).observe(document.body,{childList:true,subtree:true});
 
 // ---- Etiqueta en Inicio con el área y el modo (toca para cambiar) ----
@@ -5881,7 +5882,6 @@ function pintarChipArea(){let c=$("chipArea");const ini=$("tab-inicio");if(!ini)
   const A=AREAS[PERFIL.area]||AREAS.univ;c.innerHTML=`<span class="ca-pt" aria-hidden="true"></span>${esc(A.nombre)}${PERFIL.area==="univ"?" · "+(modoAcomodo()?"Acomodo razonable":"General"):""}<span class="ca-fl" aria-hidden="true">›</span>`}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#chipArea")){irTab("plantillas");setTimeout(()=>{const x=$("persCaja");if(x)x.scrollIntoView({block:"start"})},80)}});
 
-function progFrase(p){return PERFIL.area==="escolar"?"de "+p:PERFIL.area==="salud"?"en "+p:"del programa "+p}
 // ---- Pequeño tour después de escoger el área ----
 function tourArea(){const A=AREAS[PERFIL.area]||AREAS.univ,V=vocProg(),term=TERM()[1];
   const pasos=[["Listo: "+A.nombre,`La app ya tiene <b>ejemplos</b> para empezar: frases frecuentes, tipos de gestión, categorías y ${V[0].toLowerCase()}. Son una guía: todo se puede cambiar.`],
@@ -5892,7 +5892,59 @@ function tourArea(){const A=AREAS[PERFIL.area]||AREAS.univ,V=vocProg(),term=TERM
     <div class="btns">${i<pasos.length-1?`<button class="btn" id="tourSig">Siguiente</button><button class="btn sec" id="tourFin">Saltar</button>`:`<button class="btn" id="tourIr">Ir a Personalizar</button><button class="btn sec" id="tourFin">Empezar a usar</button>`}</div>`;
     if($("tourSig"))$("tourSig").onclick=()=>{i++;pinta()};$("tourFin").onclick=()=>cerrarModal();if($("tourIr"))$("tourIr").onclick=()=>{cerrarModal();irTab("plantillas")}};
   pinta();$("modal").hidden=false}
-if(LS.get("ng_tour",false)){localStorage.removeItem("ng_tour");setTimeout(()=>{if($("modal").hidden)tourArea()},900)}
+const TOUR_PEND=!!LS.get("ng_tour",false);if(TOUR_PEND){localStorage.removeItem("ng_tour");setTimeout(()=>{if($("modal").hidden)tourArea()},900)}
+
+// ---- Listas de programa que se llenan al abrir la app ----
+function refrescarSelectsProg(){const w=vocProg()[1].toLowerCase();
+  const opts=PROG_INF.map(([e,l])=>`<optgroup label="${esc(e)}">${l.map(([,n])=>`<option value="${esc(n)}">${esc(progLargo(n))}</option>`).join("")}</optgroup>`).join("");
+  const sp=$("nnProg");if(sp){const v=sp.value;sp.innerHTML=`<option value="">Escoger ${w}…</option>`+opts+'<option value="__otro" hidden></option>';sp.value=[...sp.options].some(o=>o.value===v)?v:"";try{pintarProgAnio()}catch(e){}}
+  const xl=$("xlProg");if(xl){const v=xl.value;xl.innerHTML='<option value="">Todos</option>'+opts;xl.value=[...xl.options].some(o=>o.value===v)?v:""}}
+{const _ac=aplicarCarreras;aplicarCarreras=function(){_ac.apply(this,arguments);refrescarSelectsProg()}}
+refrescarSelectsProg();
+
+// ---- Notas de ejemplo para ver gráficas e informes en cada área ----
+const EJ_AREAS={
+ univ:{per:[["Ana Rivera","96961","f","Civil","2"],["Carlos Méndez","88412","m","Arquitectura","1"],["José Torres","77120","m","Contabilidad","3"]],
+  notas:[[0,"Acomodo razonable","presencial","La estudiante solicitó orientación sobre el proceso de acomodo razonable. Se le explicaron los pasos y los documentos necesarios.","acomodo","fisico",1],
+   [0,"Seguimiento","correo","Se dio seguimiento a la solicitud de acomodo. Se enviaron las cartas a los profesores.","acomodo","fisico",4],
+   [1,"Matrícula","presencial","El estudiante recibió orientación sobre el proceso de matrícula del próximo término.","matr","",2],
+   [1,"Plan de estudios / Degree Audit","virtual","Se revisó el plan de estudios del estudiante y los cursos pendientes.","plan","",7],
+   [2,"Asistencia económica","telefono","El estudiante recibió orientación sobre la beca Pell y los documentos de FAFSA.","","",9],
+   [2,"Consejería personal","presencial","El estudiante expresó sentirse estresado por la carga académica. Se trabajaron estrategias de manejo del tiempo.","emoc","emocional",12],
+   [0,"Acomodo razonable","presencial","Se orientó a la estudiante sobre la renovación de su acomodo.","acomodo","fisico",35]],
+  breves:[[1,"plan","",3],[2,"acomodo","emocional",5]]},
+ escolar:{per:[["María López","1001","f","5to grado"],["Pedro Santiago","1002","m","8vo grado"],["Luis Ortiz","1003","m","11mo grado"]],
+  notas:[[0,"Orientación académica","presencial","La estudiante recibió orientación sobre hábitos de estudio para mejorar sus calificaciones."],[0,"Reunión con padres o encargados","presencial","Se realizó reunión con la madre de la estudiante para revisar su progreso.",0,0,5],
+   [1,"Conducta / disciplina","presencial","El estudiante fue referido por una situación de conducta en el salón. Se trabajaron estrategias de resolución de conflictos.",0,0,2],[1,"Asistencia / ausentismo","telefono","Se llamó al encargado para atender las ausencias del estudiante.",0,0,8],
+   [2,"Orientación vocacional","virtual","El estudiante recibió orientación vocacional sobre opciones de universidad.",0,0,3],[2,"Seguimiento","presencial","Se dio seguimiento al plan vocacional del estudiante.",0,0,36]]},
+ salud:{per:[["Ana Rivera","P-201","f","Terapia física"],["Juan Pérez","P-202","m","Terapia del habla y lenguaje"],["Rosa Díaz","P-203","f","Terapia ocupacional"]],
+  notas:[[0,"Evaluación inicial","presencial","Se realizó la evaluación inicial de la paciente. Se establecieron los objetivos del plan de tratamiento.",0,0,1],[0,"Sesión de terapia","presencial","Se trabajaron ejercicios de fortalecimiento. La paciente toleró adecuadamente la sesión.",0,0,6],
+   [1,"Sesión de terapia","virtual","Se trabajaron ejercicios de articulación. El paciente mostró progreso.",0,0,3],[1,"Orientación a familia o cuidador","telefono","Se ofreció orientación a la madre sobre ejercicios para el hogar.",0,0,9],
+   [2,"Reevaluación","presencial","Se realizó la reevaluación de la paciente. Se actualizaron los objetivos.",0,0,4],[2,"Sesión de terapia","presencial","Se trabajaron destrezas de motricidad fina.",0,0,34]]},
+ social:{per:[["Carmen Vega","C-301","f","Vivienda"],["Miguel Rosado","C-302","m","Cuidado de adultos mayores"],["Luz Ortiz","C-303","f","Alimentos"]],
+  notas:[[0,"Entrevista inicial","presencial","Se realizó la entrevista inicial a la participante para conocer su situación de vivienda.",0,0,2],[0,"Coordinación de servicios","telefono","Se coordinaron servicios con la agencia de vivienda.",0,0,7],
+   [1,"Visita al hogar","campo","Se realizó visita al hogar del participante. Se observaron sus necesidades de cuidado.",0,0,3],[1,"Orientación sobre beneficios","presencial","Se orientó al participante sobre los beneficios disponibles para adultos mayores.",0,0,10],
+   [2,"Seguimiento","telefono","Se realizó llamada de seguimiento a la participante.",0,0,5],[2,"Orientación sobre beneficios","presencial","Se orientó a la participante sobre el programa de alimentos.",0,0,33]]},
+ blanco:{per:[["Laura Gómez","A-01","f","Programa A"],["Daniel Cruz","A-02","m","Programa B"]],
+  notas:[[0,"","presencial","Primera reunión con la cliente. Se acordaron los próximos pasos.",0,0,2],[0,"","virtual","Reunión de seguimiento con la cliente.",0,0,6],[1,"","telefono","Llamada con el cliente para revisar su progreso.",0,0,4],[1,"","presencial","Reunión con el cliente.",0,0,32]]}};
+function quitarEjemplos(){["ng_notas","ng_breves"].forEach(k=>{const l=LS.get(k,[]);const f=l.filter(n=>!n.ejemplo);if(f.length!==l.length)LS.set(k,f)})}
+function ponerEjemplos(){const E=EJ_AREAS[PERFIL.area];if(!E)return;quitarEjemplos();const hoy=new Date();
+  const dia=d=>isoDe(new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()-(d||0)));
+  const tipo=lab=>PERFIL.tipos.find(t=>t.label===lab)||null;let i=0;
+  const notas=E.notas.map(([pi,lab,mod,txt,serv,cat,d])=>{const [nom,num,g,prog,anio]=E.per[pi];const t=lab?tipo(lab):null;i++;
+    return {id:"ej"+i+"_"+Date.now().toString(36),ejemplo:true,fecha:dia(d),hora:String(8+i%8).padStart(2,"0")+":00",estudiante:nom,numero:num,genero:g,programa:progLargo(prog),progInf:prog,anioEst:anio||"",
+      tipoId:t?t.id:"otro",tipoLabel:t?t.label:(lab||"Nota de progreso"),titulo:t?t.label:"Nota de progreso",modalidad:mod,nota:txt,cuerpo:txt,servInf:serv||"",catAcom:cat||"",creado:new Date().toISOString()}});
+  const breves=(E.breves||[]).map(([pi,serv,cat,d],j)=>{const [nom,num,g,prog,anio]=E.per[pi];return {id:"ejb"+j+"_"+Date.now().toString(36),ejemplo:true,fecha:dia(d),hora:"14:00",estudiante:nom,numero:num,servInf:serv,catAcom:cat,progInf:prog,anioEst:anio||"",modalidad:"presencial",creado:new Date().toISOString()}});
+  LS.set("ng_notas",notas.concat(LS.get("ng_notas",[])));if(breves.length)LS.set("ng_breves",breves.concat(LS.get("ng_breves",[])))}
+function cuantosEjemplos(){return LS.get("ng_notas",[]).filter(n=>n.ejemplo).length}
+// Al cambiar de área se ponen los ejemplos del área nueva (si no se pidió quitarlos)
+if(TOUR_PEND&&!LS.get("ng_sinEjemplos",false)){ponerEjemplos();LS.set("ng_ejPuestos",true);setTimeout(()=>{try{render();renderInicio();renderResumenMini()}catch(e){}},50)}
+else if(!LS.get("ng_sinEjemplos",false)&&!cuantosEjemplos()&&LS.get("ng_perfil",null)&&!LS.get("ng_ejPuestos",false)){LS.set("ng_ejPuestos",true);ponerEjemplos();setTimeout(()=>{try{render();renderInicio();renderResumenMini()}catch(e){}},50)}
+{const _rp2=renderPersonalizar;renderPersonalizar=function(){_rp2.apply(this,arguments);const el=$("persCaja");if(!el||!el.children[0])return;const n=cuantosEjemplos();
+  el.children[0].insertAdjacentHTML("beforeend",`<div class="ej-caja"><div><b>Notas de ejemplo</b><div class="hint" style="margin:2px 0 0">${n?`Hay ${n} notas de ejemplo para ver cómo se ven las gráficas y los informes de esta área.`:"No hay notas de ejemplo."}</div></div>${n?`<button type="button" class="btn sec" id="ejQuitar">Quitar ejemplos</button>`:`<button type="button" class="btn sec" id="ejPoner">Poner ejemplos</button>`}</div>`)}}
+document.addEventListener("click",e=>{if(!e.target.closest)return;
+  if(e.target.closest("#ejQuitar")){const b=e.target.closest("#ejQuitar");if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Toca otra vez para quitarlas";return}quitarEjemplos();LS.set("ng_sinEjemplos",true);try{render();renderInicio();renderResumenMini()}catch(x){}renderPersonalizar();toast("Notas de ejemplo quitadas")}
+  if(e.target.closest("#ejPoner")){LS.set("ng_sinEjemplos",false);ponerEjemplos();try{render();renderInicio();renderResumenMini()}catch(x){}renderPersonalizar();toast("Notas de ejemplo añadidas")}});
 </script>
 </body>
 </html>
