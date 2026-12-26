@@ -1296,14 +1296,15 @@ body:not(.area-univ):not(.area-escolar) .nn-cu,body:not(.area-univ) .nn-se,body:
  // fases (ms)
  const F={entra:[0,350],escribe:[350,1500],alPunto:[1500,1850],toca:[1850,2030],vuelve:[2030,2500]};
  const p0=pt(ini);const fuera={x:520,y:560,r:35};
+ const rN=document.querySelector("#spClipN rect");function recorteN(k){if(!rN)return;const x=144+(207-144)*k;rN.setAttribute("x",x);rN.setAttribute("width",382-x)}
  function paso(now){const t=now-t0;let x,y,r;
   const fase=(a)=>Math.min(1,Math.max(0,(t-a[0])/(a[1]-a[0])));
   if(t<F.entra[1]){const k=ease(fase(F.entra));x=fuera.x+(p0.x-fuera.x)*k;y=fuera.y+(p0.y-fuera.y)*k;r=fuera.r+(22-fuera.r)*k}
   else if(t<F.escribe[1]){const k=ease(fase(F.escribe));const l=ini+(fin-ini)*k;const p=pt(l);x=p.x;y=p.y;r=22+Math.sin(k*Math.PI*6)*3;tr.style.strokeDashoffset=L-l}
   else if(t<F.alPunto[1]){tr.style.strokeDashoffset=0;const k=ease(fase(F.alPunto));const a=pt(fin);x=a.x+(418-a.x)*k;y=a.y+(372-a.y)*k-Math.sin(k*Math.PI)*60;r=22+8*k}
   else if(t<F.toca[1]){const k=fase(F.toca);x=418;y=372-Math.sin(k*Math.PI)*16;r=30;if(k>.45&&!punto.classList.contains("pop"))punto.classList.add("pop")}
-  else if(t<F.vuelve[1]){const k=ease(fase(F.vuelve));x=418+(FINAL.x-418)*k;y=372+(FINAL.y-372)*k-Math.sin(k*Math.PI)*40;r=30*(1-k)}
-  else{x=FINAL.x;y=FINAL.y;r=0;if(!hecho){hecho=true;sp.classList.add("listo");setTimeout(cerrar,900)}}
+  else if(t<F.vuelve[1]){const k=ease(fase(F.vuelve));x=418+(FINAL.x-418)*k;y=372+(FINAL.y-372)*k-Math.sin(k*Math.PI)*40;r=30*(1-k);recorteN(Math.max(0,(k-.55)/.45))}
+  else{x=FINAL.x;y=FINAL.y;r=0;recorteN(1);if(!hecho){hecho=true;sp.classList.add("listo");setTimeout(cerrar,900)}}
   pon(x,y,r);if(t<F.vuelve[1]+50)requestAnimationFrame(paso)}
  function cerrar(){sp.classList.add("fuera");setTimeout(()=>sp.remove(),500)}
  pon(fuera.x,fuera.y,fuera.r);requestAnimationFrame(paso);
@@ -1664,7 +1665,7 @@ body:not(.area-univ):not(.area-escolar) .nn-cu,body:not(.area-univ) .nn-se,body:
   <div class="hint" style="margin-top:2px">Corrige acentos, errores comunes, mayúsculas y puntuación de tu nota, sin cambiar lo que escribiste ni añadir nada. Funciona sin internet. Cuando está activa, la encuentras en <b>Más acciones → Corregir ortografía</b>. Siempre puedes volver a tu texto.</div>
 </div></details>
 <details class="cfg-sec" id="secListas"><summary><span class="cfg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10l1.5 1.5L13 9M9 16h6"/></svg></span><span class="cfg-tit">Listas de documentos<small id="secListasSub"></small></span><span class="cfg-fl" aria-hidden="true">▾</span></summary><div class="cfg-cuerpo">
-<div class="hint" style="margin-top:0">Lo que el estudiante debe traer o completar en cada gestión. Se usan en la página Documentos. Si tienes el formulario oficial de un documento (PDF o foto), súbelo aquí y se usará al tocar <b>Llenar y firmar</b>.</div><div id="listasEd"></div><div class="nueva-lista"><input id="nuevaListaNom" placeholder="Nombre de la lista nueva"><button type="button" class="btn sec" id="btnNuevaLista">+ Crear</button></div>
+<div class="hint" style="margin-top:0">Lo que el estudiante debe traer o completar en cada gestión. Se usan en la página Documentos. Si tienes tu propio documento (PDF o foto), súbelo aquí y se usará al tocar <b>Llenar y firmar</b>.</div><div id="listasEd"></div><div class="nueva-lista"><input id="nuevaListaNom" placeholder="Nombre de la lista nueva"><button type="button" class="btn sec" id="btnNuevaLista">+ Crear</button></div>
 </div></details>
 <details class="cfg-sec" id="secColor"><summary><span class="cfg-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/><path d="M12 21a2.5 2.5 0 0 1 0-5h2a3 3 0 0 0 3-3"/></svg></span><span class="cfg-tit">Apariencia y color<small id="secColorSub"></small></span><span class="cfg-fl" aria-hidden="true">▾</span></summary><div class="cfg-cuerpo">
 <div class="cfg-sub">Modo</div><div class="apariencia colores" id="apariencia"></div><div class="cfg-sub">Color</div><div class="colores" id="colores"></div>
@@ -3802,14 +3803,14 @@ function renderListasEd(){const el=$("listasEd");if(!el)return;const L=listasDoc
    <button type="button" class="btn-link le-borrar" data-leborrar>Eliminar la lista "${esc(nomLista(k))}"</button></details>`).join("")||'<div class="vacío">No hay listas todavía.</div>';
   const n=Object.keys(L).length;$("secListasSub").textContent=n+" "+(n===1?"lista":"listas");pintarOficiales()}
 async function pintarOficiales(){const todos=await adjTodos();for(const sp of document.querySelectorAll("#listasEd [data-leof]")){const it=sp.dataset.leof;const r=todos.find(t=>t.notaId===clavePlantilla(it));const m=r?(await adjMeta(r))||{}:{};
-  sp.innerHTML=r?`<button type="button" class="btn-link" data-ofver="${r.id}" title="${esc(m.nombre||"")}">Ver oficial</button><button type="button" class="btn-link" data-ofsubir>Cambiar</button><button type="button" class="btn-link le-rojo" data-ofquitar="${r.id}">Quitar</button>`:`<button type="button" class="btn-link" data-ofsubir>Subir documento oficial</button>`}}
+  sp.innerHTML=r?`<button type="button" class="btn-link" data-ofver="${r.id}" title="${esc(m.nombre||"")}">Ver mi documento</button><button type="button" class="btn-link" data-ofsubir>Cambiar</button><button type="button" class="btn-link le-rojo" data-ofquitar="${r.id}">Quitar</button>`:`<button type="button" class="btn-link" data-ofsubir>Subir mi propio documento</button>`}}
 (function(){const inp=document.createElement("input");inp.type="file";inp.accept="application/pdf,image/*";inp.hidden=true;inp.id="leOfIn";document.body.appendChild(inp);let item="";
   $("listasEd").addEventListener("click",async e=>{const sp=e.target.closest("[data-leof]");if(!sp)return;item=sp.dataset.leof;
     if(e.target.closest("[data-ofsubir]")){inp.click();return}
     const v=e.target.closest("[data-ofver]");if(v){try{verAdjunto(+v.dataset.ofver||v.dataset.ofver)}catch(x){}return}
-    const q=e.target.closest("[data-ofquitar]");if(q){if(q.dataset.ok!=="1"){q.dataset.ok="1";q.textContent="Toca otra vez";return}await adjBorrar(+q.dataset.ofquitar||q.dataset.ofquitar);toast("Documento oficial quitado");pintarOficiales();try{renderDocs()}catch(x){}}});
+    const q=e.target.closest("[data-ofquitar]");if(q){if(q.dataset.ok!=="1"){q.dataset.ok="1";q.textContent="Toca otra vez";return}await adjBorrar(+q.dataset.ofquitar||q.dataset.ofquitar);toast("Documento quitado");pintarOficiales();try{renderDocs()}catch(x){}}});
   inp.addEventListener("change",async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f||!item)return;if(!/pdf$|^image\//i.test(f.type)&&!/\.(pdf|jpe?g|png)$/i.test(f.name)){toast("Escoge un PDF o una foto");return}
-    const vieja=await plantillaDe(item);if(vieja)await adjBorrar(vieja.id);await adjGuardar(f,clavePlantilla(item));toast("Documento oficial guardado para «"+item+"»");pintarOficiales();try{renderDocs()}catch(x){}});
+    const vieja=await plantillaDe(item);if(vieja)await adjBorrar(vieja.id);await adjGuardar(f,clavePlantilla(item));toast("Documento guardado para «"+item+"»");pintarOficiales();try{renderDocs()}catch(x){}});
 })();
 $("listasEd").addEventListener("change",e=>{const inp=e.target.closest("[data-leed]");if(!inp)return;const k=inp.closest(".lista-ed").dataset.k,L=listasDoc();const v=inp.value.trim();if(!v){toast("Escribe el documento o tócale ✕ para quitarlo");return}L[k][+inp.dataset.leed]=v;guardarListas(L,"Guardado")});
 $("listasEd").addEventListener("input",e=>{const i=e.target.closest("[data-leed]");if(i)i.size=Math.max(8,i.value.length+1)});
@@ -3972,7 +3973,7 @@ setTimeout(renderFrasesEd,40);
 
 // ===== Expediente digital: llenar, firmar, guardar, descargar y enviar documentos =====
 function cargarPDFLib(){if(window.PDFLib)return Promise.resolve();return new Promise((ok,no)=>{const s=document.createElement("script");s.src="pdf-lib.min.js";s.onload=()=>ok();s.onerror=()=>no(new Error("pdflib"));document.head.appendChild(s)})}
-const clavePlantilla=item=>"plantilla:"+sinAcento(String(item).toLowerCase()).replace(/\s+/g," ").trim();
+const clavePlantilla=item=>"plantilla:"+((typeof PERFIL!=="undefined"&&PERFIL.area&&PERFIL.area!=="univ")?PERFIL.area+":":"")+sinAcento(String(item).toLowerCase()).replace(/\s+/g," ").trim();
 function claveExp(nombre,num){const k=normNum(num)||normNom(nombre);return k?"exp:"+k:""}
 async function plantillaDe(item){return (await adjTodos()).find(r=>r.notaId===clavePlantilla(item))||null}
 async function bytesDe(r){return r.cifrado?await descifrarBytes(CIFRA.clave,r.datos):r.datos}
@@ -4007,13 +4008,13 @@ async function modalFormulario(item){const e=docEst();const FD=formDe(item);
   const pre=n=>{const t=sinAcento(n.toLowerCase());if(/numero|num\b|\bid\b|matricula|student id|no\. de/.test(t))return e.num;if(/nombre|name|estudiante/.test(t))return e.nombre;if(/fecha|date/.test(t))return fechaCorta(isoDe(new Date()));if(/consejer|counsel/.test(t))return cfg.nombre||"";return ""};
   const tplM=tpl?await adjMeta(tpl):null;
   $("modalCont").innerHTML=`<div class="hj-barra"><b>${esc(item)}</b></div>
-  <div class="fm-fuente">${tpl?`<label class="chk"><input type="radio" name="fmFuente" value="oficial" checked> Usar el documento oficial <span class="hint" style="margin:0">(${esc(tplM?tplM.nombre:"")})</span></label><label class="chk"><input type="radio" name="fmFuente" value="app"> Usar el formulario de la app</label>`:`<div class="hj-links"><button type="button" class="btn-link" id="fmBlanco">En blanco (PDF)</button><button type="button" class="btn-link" id="fmBlancoW">En blanco (Word)</button></div>`}<input type="file" id="fmTplIn" accept="application/pdf,image/*" hidden></div>
+  <div class="fm-fuente">${tpl?`<label class="chk"><input type="radio" name="fmFuente" value="oficial" checked> Usar mi documento <span class="hint" style="margin:0">(${esc(tplM?tplM.nombre:"")})</span></label><label class="chk"><input type="radio" name="fmFuente" value="app"> Usar el formulario de la app</label>`:`<div class="hj-links"><button type="button" class="btn-link" id="fmBlanco">En blanco (PDF)</button><button type="button" class="btn-link" id="fmBlancoW">En blanco (Word)</button></div>`}<input type="file" id="fmTplIn" accept="application/pdf,image/*" hidden></div>
   <div class="hoja">
    ${cfg.oficina?`<div class="hj-ofi">${esc(String(cfg.oficina).toUpperCase())}</div>`:""}<div class="hj-tit">${esc(FD.t.toUpperCase())}</div>
    <div class="hj-2"><label class="hj-l"><span>Nombre:</span><input id="fmNom" list="listaEst" autocomplete="off" value="${esc(e.nombre||"")}"></label><label class="hj-l"><span>Número de estudiante:</span><input id="fmNum" inputmode="numeric" autocomplete="off" value="${esc(e.num||"")}"></label></div>
    <div class="hj-2"><label class="hj-l"><span>Fecha:</span><input value="${esc(fechaCorta(isoDe(new Date())))}" readonly tabindex="-1"></label><label class="hj-l"><span>Gestión:</span><input value="${esc(TIPO_NOM[DOC_T]?TIPO_NOM[DOC_T].charAt(0).toUpperCase()+TIPO_NOM[DOC_T].slice(1):"")}" readonly tabindex="-1"></label></div>
    <div id="fmApp"${tpl?" hidden":""}>${htmlCamposDoc(FD)}</div>
-   ${campos.length?`<div class="fm-campos" id="fmCampos"><div class="hj-t">Campos del documento oficial</div>${campos.map((c,i)=>/Check/.test(c.t)?`<label class="hj-op"><input type="checkbox" data-fmc="${i}"><span>${esc(c.n)}</span></label>`:`<label class="hj-l"><span>${esc(c.n)}:</span><input data-fmc="${i}" value="${esc(pre(c.n))}"></label>`).join("")}</div>`:""}
+   ${campos.length?`<div class="fm-campos" id="fmCampos"><div class="hj-t">Campos de mi documento</div>${campos.map((c,i)=>/Check/.test(c.t)?`<label class="hj-op"><input type="checkbox" data-fmc="${i}"><span>${esc(c.n)}</span></label>`:`<label class="hj-l"><span>${esc(c.n)}:</span><input data-fmc="${i}" value="${esc(pre(c.n))}"></label>`).join("")}</div>`:""}
    <div class="hj-t">Observaciones</div><textarea id="fmObs" class="hj-area" rows="2"></textarea>
    <div class="hj-firmas"><div><div id="fmEstW" hidden><div id="fmPadEst"></div><div class="hj-fl">Firma del estudiante <button type="button" class="btn-link fm-estx" id="fmEstQuitar">Quitar</button></div></div><button type="button" class="fe-link fm-estadd" id="fmEstAdd">+ Firma del estudiante</button></div>
     <div><div id="fmConsW" hidden>${firmaData()?`<div id="fmMia" class="hj-mia"><img src="${firmaData()}" alt="Tu firma"></div>`:""}<div id="fmPadCons"${firmaData()?" hidden":""}></div><div class="hj-fl">${"Firma "+(typeof firmaDe==="function"?firmaDe():"del consejero")}${cfg.nombre?" · "+esc(cfg.nombre):""}${firmaData()?` <label class="chk" style="display:inline-flex;margin:0 0 0 6px;font-size:12px"><input type="checkbox" id="fmUsarMia" checked> usar mi firma guardada</label>`:""} <button type="button" class="btn-link fm-estx" id="fmConsQuitar">Quitar</button></div></div><button type="button" class="fe-link fm-estadd" id="fmConsAdd">+ ${"Firma "+(typeof firmaDe==="function"?firmaDe():"del consejero")}</button></div></div>
@@ -4033,8 +4034,8 @@ async function modalFormulario(item){const e=docEst();const FD=formDe(item);
   if($("fmBlancoW"))$("fmBlancoW").onclick=()=>descargar(nomArch("_en_blanco.doc"),wordForm({e:{nombre:"",num:""},item,campos:FD.c.map(c=>({...c,v:"",sel:[],items:[],otro:""})),titulo:FD.t,blanco:true}),"application/msword");
   const subir=()=>$("fmTplIn").click();if($("fmSubir"))$("fmSubir").onclick=subir;if($("fmCambiar"))$("fmCambiar").onclick=subir;
   $("fmTplIn").onchange=async ev=>{const f=ev.target.files[0];ev.target.value="";if(!f)return;if(!/pdf$|^image\//i.test(f.type)&&!/\.(pdf|jpe?g|png)$/i.test(f.name)){toast("Escoge un PDF o una foto");return}
-    const vieja=await plantillaDe(item);if(vieja)await adjBorrar(vieja.id);await adjGuardar(f,clavePlantilla(item));toast("Documento oficial guardado para «"+item+"»");modalFormulario(item);renderDocs()};
-  if($("fmQuitarTpl"))$("fmQuitarTpl").onclick=async ev=>{const b=ev.currentTarget;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Toca otra vez para quitarlo";return}await adjBorrar(tpl.id);toast("Documento oficial quitado");modalFormulario(item);renderDocs()};
+    const vieja=await plantillaDe(item);if(vieja)await adjBorrar(vieja.id);await adjGuardar(f,clavePlantilla(item));toast("Documento guardado para «"+item+"»");modalFormulario(item);renderDocs()};
+  if($("fmQuitarTpl"))$("fmQuitarTpl").onclick=async ev=>{const b=ev.currentTarget;if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Toca otra vez para quitarlo";return}await adjBorrar(tpl.id);toast("Documento quitado");modalFormulario(item);renderDocs()};
   $("fmCrear").onclick=async()=>{const fe=conEst?padE.dato():"";const fc=!conCons?"":($("fmUsarMia")&&$("fmUsarMia").checked)?firmaData():(padC?padC.dato():"");
     const e2={nombre:nombrePropio($("fmNom").value.trim()),num:$("fmNum").value.trim()};if(!e2.nombre&&!e2.num){toast("Escribe el nombre o el ID del estudiante");$("fmNom").focus();return}e.nombre=e2.nombre;e.num=e2.num;$("docEst").value=e.nombre;$("docId").value=e.num;
     const b=$("fmCrear");b.disabled=true;b.textContent="Creando…";
