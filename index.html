@@ -1216,6 +1216,10 @@ body.vs-abierto{overflow:hidden}
 .pl-acc{display:flex;gap:4px}.pl-acc button{min-width:34px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:14px}
 .pl-acc button:disabled{opacity:.35;cursor:default}.pl-acc button.conf{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5;min-width:70px}
 @media(max-width:560px){.pl-ges{grid-template-columns:minmax(0,1fr) auto}.pl-ges .pl-nom{grid-column:1/-1}.pl-cat .tag{display:none}.pl-cat{grid-template-columns:44px minmax(0,1fr) auto}.pl-per{grid-template-columns:minmax(0,1fr) 44px auto}.pl-per .pl-emo{grid-column:1/-1}}
+.modo-sel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}.modo-sel button{text-align:left;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);cursor:pointer}.modo-sel button b{display:block;font-size:14px}.modo-sel button small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.modo-sel button.sel{border-color:var(--acento);background:var(--tinte)}
+.car-det summary{cursor:pointer;font-weight:600;color:var(--acento);padding:8px 2px}.car-lista{display:flex;flex-direction:column;gap:10px;margin-top:10px}.car-esc{background:var(--tinte);border-radius:12px;padding:8px}.car-cab,.car-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.car-cab input{font-weight:700;min-height:40px;margin:0}.car-fila{margin:6px 0 0 14px}.car-fila input{min-height:38px;font-size:14px;margin:0}.car-esc .btn-link{margin:6px 0 0 14px}
+body:not(.modo-acomodo) label:has(+#arAcomC),body:not(.modo-acomodo) #arAcomC,body:not(.modo-acomodo) label:has(+#qsAc),body:not(.modo-acomodo) #qsAc,body:not(.modo-acomodo) #dsCatW{display:none!important}
+@media(max-width:560px){.modo-sel{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="tema-pupr">
@@ -5702,17 +5706,18 @@ function renderResumenMini(){
 }
 
 // ---- Elegir área (primera vez o al cambiar) ----
-function modalArea(cambio){let sel=cambio?PERFIL.area:"univ",term=cambio?PERFIL.termino:AREAS.univ.termino;
+function modalArea(cambio){let sel=cambio?PERFIL.area:"univ",term=cambio?PERFIL.termino:AREAS.univ.termino;let sub=cambio?(PERFIL.sub||"general"):"general";
   const pintar=()=>{$("modalCont").innerHTML=`<h3>${cambio?"Cambiar de área":"¿En qué área trabajas?"}</h3>
   <div class="hint">La app prepara tus frases, tipos de gestión, categorías y tipos de persona según tu área. Después puedes cambiarlos todos en Personalizar.</div>
   <div class="area-lista">${Object.entries(AREAS).map(([k,a])=>`<button type="button" data-area="${k}" class="${k===sel?"sel":""}" aria-pressed="${k===sel}"><b>${esc(a.nombre)}</b><small>${esc(a.desc)}</small></button>`).join("")}</div>
+  ${sel==="univ"?`<label for="areaSub">Modo de trabajo</label><select id="areaSub"><option value="general"${sub==="general"?" selected":""}>Universidad general</option><option value="acomodo"${sub==="acomodo"?" selected":""}>Acomodo razonable (con informe mensual por carreras)</option></select>`:""}
   <label for="areaTerm">¿Cómo llamas a las personas que atiendes?</label>
   <select id="areaTerm">${Object.keys(TERMINOS).map(k=>`<option value="${k}"${k===term?" selected":""}>${k[0].toUpperCase()+k.slice(1)}</option>`).join("")}</select>
   ${cambio?`<div class="aviso-area">Tus frases, tipos de gestión, categorías y tipos de persona se reemplazan por los del área nueva. Tus notas no cambian.</div>`:""}
   <div class="btns"><button class="btn" id="areaOk">${cambio?"Cambiar":"Empezar"}</button>${cambio?`<button class="btn sec" onclick="cerrarModal()">Cancelar</button>`:""}</div>`;
   $("modalCont").querySelectorAll("[data-area]").forEach(b=>b.onclick=()=>{sel=b.dataset.area;term=AREAS[sel].termino;pintar()});
-  $("areaTerm").onchange=e=>{term=e.target.value};
-  $("areaOk").onclick=()=>{const g=PERFIL.grafica,tAnt=PERFIL.termino;PERFIL=perfilDeArea(sel,term);PERFIL.grafica=g||"cat";guardarPerfil();
+  $("areaTerm").onchange=e=>{term=e.target.value};if($("areaSub"))$("areaSub").onchange=e=>{sub=e.target.value};
+  $("areaOk").onclick=()=>{const g=PERFIL.grafica,tAnt=PERFIL.termino;PERFIL=perfilDeArea(sel,term);PERFIL.grafica=g||"cat";if(sel==="univ")PERFIL.sub=sub;guardarPerfil();
     if(cambio||sel!=="univ"){cfg.frases=null;LS.set("ng_cfg",cfg)}
     cerrarModal();if(tAnt!==term&&tAnt!=="estudiante"){location.reload();return}aplicarPerfil();toast("Listo: "+AREAS[sel].nombre)}};
   pintar();$("modal").hidden=false}
@@ -5758,6 +5763,96 @@ document.addEventListener("click",e=>{if(!e.target.closest)return;
   const d=e.target.closest("[data-pldel]");if(d){if(d.dataset.ok!=="1"){d.dataset.ok="1";d.textContent="¿Quitar?";d.classList.add("conf");setTimeout(()=>{if(d.isConnected){d.dataset.ok="";d.textContent="✕";d.classList.remove("conf")}},3000);return}
     l.splice(i,1);cambioPerfil("Quitado")}});
 setTimeout(aplicarPerfil,0);
+</script>
+<script>
+// ===================== UNIVERSIDAD: MODO GENERAL O ACOMODO RAZONABLE + CARRERAS EDITABLES =====================
+const PROG_ORIG=JSON.parse(JSON.stringify(PROG_INF));
+let PROG_RE_EXTRA=[];let CAR_AB=false;document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("car-det"))CAR_AB=e.target.open},true);
+function carrerasActuales(){return PROG_INF.map(([e,l])=>[e,l.map(x=>x[1])])}
+function aplicarCarreras(){const c=LS.get("ng_carreras",null);
+  if(c){let r=1;PROG_INF.splice(0,PROG_INF.length,...c.map(([e,l])=>[e,l.map(n=>[r++,n])]))}
+  PROG_RE_EXTRA.forEach(x=>{const i=PROG_RE.indexOf(x);if(i>=0)PROG_RE.splice(i,1)});PROG_RE_EXTRA=[];
+  PROG_INF.forEach(([,l])=>l.forEach(([,n])=>{if(progDeTexto(n)!==n){const x=[new RegExp(sinAcento(n.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")),n];PROG_RE.unshift(x);PROG_RE_EXTRA.push(x)}}))}
+function guardarCarreras(c,msg){LS.set("ng_carreras",c);aplicarCarreras();renderPersonalizar();if(msg)toast(msg)}
+function renombrarCarrera(viejo,nuevo){if(!viejo||viejo===nuevo)return;
+  ["ng_notas","ng_breves"].forEach(k=>{const l=LS.get(k,[]);let ch=false;l.forEach(n=>{if(n.progInf===viejo){n.progInf=nuevo;ch=true}});if(ch)LS.set(k,l)});
+  const t=LS.get("ng_expInfo",{});let ch=false;Object.values(t).forEach(r=>{if(r&&r.prog===viejo){r.prog=nuevo;ch=true}});if(ch)LS.set("ng_expInfo",t)}
+aplicarCarreras();
+
+function modoAcomodo(){return PERFIL.area==="univ"&&PERFIL.sub==="acomodo"}
+function aplicarModo(){const on=modoAcomodo();document.body.classList.toggle("modo-acomodo",on);
+  const caja=document.querySelector(".informe-caja");if(caja){caja.hidden=!on;caja.style.cssText=on?"":"display:none!important"}}
+{const _ap=aplicarPerfil;aplicarPerfil=function(){_ap.apply(this,arguments);aplicarModo()}}
+(function(){const c=document.querySelector(".informe-caja");if(!c)return;const h=c.querySelector(".hint");if(h)h.textContent="Servicios por carrera y acomodos razonables del mes, llenado con tus notas y atenciones rápidas.";
+  const b=c.querySelector("b");if(b)b.textContent="Informe mensual de servicios"})();
+
+// ---- Personalizar: modo de universidad y carreras ----
+{const _rp=renderPersonalizar;renderPersonalizar=function(){_rp.apply(this,arguments);const el=$("persCaja");if(!el||PERFIL.area!=="univ")return;
+  const area=el.querySelector(".pers-area");
+  if(area)area.insertAdjacentHTML("afterend",`<label>Modo de trabajo</label><div class="modo-sel" role="radiogroup" aria-label="Modo de trabajo">${[["general","Universidad general","Notas generales de atención a estudiantes"],["acomodo","Acomodo razonable","Añade el informe mensual por carreras y los datos de acomodo"]].map(([k,t,d])=>`<button type="button" role="radio" data-modo="${k}" aria-checked="${(PERFIL.sub||"general")===k}" class="${(PERFIL.sub||"general")===k?"sel":""}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>`);
+  const c=carrerasActuales();
+  el.children[0].insertAdjacentHTML("afterend",`<div class="card"><h2>Carreras y programas</h2><div class="hint" style="margin-top:-6px">Se usan al escoger el programa de cada estudiante y en el informe mensual. Si cambias el nombre de una carrera, las notas que ya la tenían se actualizan.</div>
+   <details class="car-det"${CAR_AB?" open":""}><summary>Ver y editar las carreras (${c.reduce((a,x)=>a+x[1].length,0)})</summary><div class="car-lista">${c.map(([e,l],ei)=>`<div class="car-esc" data-ei="${ei}"><div class="car-cab"><input class="car-nom-esc" value="${esc(e)}" aria-label="Escuela o departamento"><span class="pl-acc"><button type="button" data-carsub ${ei===0?"disabled":""} aria-label="Subir">↑</button><button type="button" data-carbaj ${ei===c.length-1?"disabled":""} aria-label="Bajar">↓</button><button type="button" data-cardel aria-label="Quitar escuela">✕</button></span></div>
+     ${l.map((n,ci)=>`<div class="car-fila" data-ci="${ci}"><input class="car-nom" value="${esc(n)}" aria-label="Carrera"><span class="pl-acc"><button type="button" data-carqui aria-label="Quitar carrera">✕</button></span></div>`).join("")}
+     <button type="button" class="btn-link" data-caradd>＋ Añadir carrera</button></div>`).join("")}</div>
+   <div class="btns"><button type="button" class="btn sec" data-caresc>＋ Añadir escuela o departamento</button>${LS.get("ng_carreras",null)?`<button type="button" class="btn-link" id="carRest">Volver a la lista original</button>`:""}</div></details></div>`);
+  tDom(el)}}
+document.addEventListener("click",e=>{if(!e.target.closest)return;
+  const m=e.target.closest("[data-modo]");if(m){PERFIL.sub=m.dataset.modo;guardarPerfil();aplicarPerfil();toast(PERFIL.sub==="acomodo"?"Modo: Acomodo razonable":"Modo: Universidad general");return}
+  if(e.target.closest("#carRest")){const b=e.target.closest("#carRest");if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Toca otra vez para confirmar (se reemplaza tu lista)";return}
+    localStorage.removeItem("ng_carreras");PROG_INF.splice(0,PROG_INF.length,...JSON.parse(JSON.stringify(PROG_ORIG)));aplicarCarreras();renderPersonalizar();toast("Lista original restaurada");return}
+  if(e.target.closest("[data-caresc]")){const c=carrerasActuales();c.push(["Nueva escuela",[]]);guardarCarreras(c);const l=$("persCaja").querySelectorAll(".car-nom-esc");const u=l[l.length-1];if(u){u.focus();u.select()}return}
+  const esc_=e.target.closest(".car-esc");if(!esc_)return;const c=carrerasActuales(),ei=+esc_.dataset.ei;
+  if(e.target.closest("[data-caradd]")){c[ei][1].push("Nueva carrera");guardarCarreras(c);const f=$("persCaja").querySelectorAll(`.car-esc[data-ei="${ei}"] .car-nom`);const u=f[f.length-1];if(u){u.focus();u.select()}return}
+  if(e.target.closest("[data-carsub]")&&ei>0){[c[ei-1],c[ei]]=[c[ei],c[ei-1]];guardarCarreras(c);return}
+  if(e.target.closest("[data-carbaj]")&&ei<c.length-1){[c[ei+1],c[ei]]=[c[ei],c[ei+1]];guardarCarreras(c);return}
+  const d=e.target.closest("[data-cardel],[data-carqui]");if(d){if(d.dataset.ok!=="1"){d.dataset.ok="1";d.textContent="¿Quitar?";d.classList.add("conf");setTimeout(()=>{if(d.isConnected){d.dataset.ok="";d.textContent="✕";d.classList.remove("conf")}},3000);return}
+    if(d.hasAttribute("data-cardel"))c.splice(ei,1);else c[ei][1].splice(+d.closest(".car-fila").dataset.ci,1);guardarCarreras(c,"Quitado")}});
+document.addEventListener("change",e=>{const t=e.target;if(!t.classList)return;
+  if(t.classList.contains("car-nom-esc")||t.classList.contains("car-nom")){const v=t.value.trim();if(!v){toast("El nombre no puede quedar vacío");renderPersonalizar();return}
+    const c=carrerasActuales(),ei=+t.closest(".car-esc").dataset.ei;
+    if(t.classList.contains("car-nom-esc"))c[ei][0]=v;else{const ci=+t.closest(".car-fila").dataset.ci;const viejo=c[ei][1][ci];if(c.some(([,l],i)=>l.some((n,j)=>n===v&&!(i===ei&&j===ci)))){toast("Esa carrera ya está en la lista");renderPersonalizar();return}c[ei][1][ci]=v;renombrarCarrera(viejo,v)}
+    guardarCarreras(c,"Guardado")}});
+
+// ---- Informe mensual de servicios con el diseño de Notas ----
+const COLS_CORTO=["Cant.","1ro","2do","3ro","4to","5to","6+","Ext.","Acom.","Fís.","Emoc.","PEA","Bajas","Canc."];
+const LEYENDA_INF="Cant. = visitas · Ext. = comunidad externa · Acom. = acomodo razonable (coordinación) · Fís., Emoc. y PEA = categoría del acomodo · Canc. = cancelaciones";
+function infDatos(){const c=INF.calc;const V=(k,a)=>+valInf(c,k,a)||0;const tot=Array(14).fill(0);
+  const grupos=PROG_INF.map(([e,l])=>({e,filas:l.map(([r,n])=>{const v=Array.from({length:14},(_,i)=>V("d"+r+"_"+(i+1),c.filas[r]?c.filas[r][i+1]:0));v.forEach((x,i)=>tot[i]+=x);return {n:progLargo(n),v}})}));
+  const serv=SERV_INF.map(([g,l])=>({g,items:l.map(([k,n])=>({n,v:V("s_"+k,c.serv[k])}))}));
+  return {grupos,tot,serv,mes:mesTexto(INF.mes),nombre:INF.nombre||cfg.nombre||"",puesto:INF.puesto||cfg.puesto||""}}
+function infHTML(){const d=infDatos();const z=v=>v?String(v):"";
+  return `<div class="rpd"><img class="rpd-cab" src="${MEMBRETE_CAB}" alt=""><div class="rpd-c"><div class="rpd-h1"><span style="font-weight:400">Informe mensual de </span>servicios</div><div class="rpd-sub">${esc(d.mes)}${d.nombre?" · Preparado por "+esc(d.nombre):""}${d.puesto?", "+esc(d.puesto):""}</div>
+  <h2>Servicios por carrera</h2><table class="rp-t inf-n"><thead><tr><th>Carrera o programa</th>${COLS_CORTO.map(h=>`<th class="c">${h}</th>`).join("")}</tr></thead><tbody>
+  ${d.grupos.map(g=>`<tr class="g"><td colspan="15">${esc(g.e)}</td></tr>`+g.filas.map(f=>`<tr><td>${esc(f.n)}</td>${f.v.map(x=>`<td class="c">${z(x)}</td>`).join("")}</tr>`).join("")).join("")}
+  </tbody><tfoot><tr><td>Total</td>${d.tot.map(x=>`<td class="c">${x}</td>`).join("")}</tr></tfoot></table><div class="rp-tot">${LEYENDA_INF}</div>
+  <h2>Servicios ofrecidos</h2><table class="rp-t"><thead><tr><th>Área</th><th>Servicio</th><th class="c">Cantidad</th></tr></thead><tbody>
+  ${d.serv.map(g=>g.items.map((it,i)=>`<tr><td>${i?"":esc(g.g)}</td><td>${esc(it.n)}</td><td class="c">${z(it.v)}</td></tr>`).join("")).join("")}</tbody></table>
+  <div class="rp-tot">Cada visita cuenta por separado. Los números salen de las notas y atenciones rápidas del mes.</div></div><img class="rpd-pie" src="${MEMBRETE_PIE}" alt=""></div>`}
+const INF_CSS=`.inf-n{font-size:8pt;table-layout:fixed}.inf-n th,.inf-n td{padding:4px 3px}.inf-n th:first-child{width:30%}.rp-t .c{text-align:center}.inf-n tr.g td{background:#E8EDF5!important;color:#0A1F4E;font-weight:700;-webkit-print-color-adjust:exact;print-color-adjust:exact}`;
+informeVistaHTML=function(){return `<style>${RPD_CSS2}${INF_CSS}body{background:#E5E7EB}.rpd{max-width:816px;margin:12px auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.15)}</style>`+infHTML()};
+membreteURL=async function(){return MEMBRETE_CAB};
+informeWord=async function(ver){await cargarJSZip();const d=infDatos();
+  const W=[2290].concat(Array(14).fill(557));
+  const cel=(t,w,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.span?`<w:gridSpan w:val="${o.span}"/>`:""}${o.fondo?`<w:shd w:val="clear" w:color="auto" w:fill="${o.fondo}"/>`:""}<w:tcMar><w:top w:w="45" w:type="dxa"/><w:bottom w:w="45" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>${wPar(wRun(t==null?"":String(t),{sz:o.sz||15,b:o.b,col:o.col}),{desp:0,lin:240,jc:o.jc})}</w:tc>`;
+  let filas=`<w:tr><w:trPr><w:tblHeader/></w:trPr>${cel("Carrera o programa",W[0],{b:true,col:"FFFFFF",fondo:DOC_AZUL})}${COLS_CORTO.map((h,i)=>cel(h,W[i+1],{b:true,col:"FFFFFF",fondo:DOC_AZUL,jc:"center",sz:14})).join("")}</w:tr>`;let k=0;
+  d.grupos.forEach(g=>{filas+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cel(g.e,10088,{span:15,b:true,col:DOC_AZUL,fondo:"E8EDF5",sz:16})}</w:tr>`;
+    g.filas.forEach(f=>{const fo=k++%2?"F6F8FB":"";filas+=`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cel(f.n,W[0],{fondo:fo})}${f.v.map((x,i)=>cel(x||"",W[i+1],{fondo:fo,jc:"center"})).join("")}</w:tr>`})});
+  filas+=`<w:tr>${cel("Total",W[0],{b:true,fondo:"EEF1F5"})}${d.tot.map((x,i)=>cel(x,W[i+1],{b:true,fondo:"EEF1F5",jc:"center"})).join("")}</w:tr>`;
+  const tabla=`<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="DDE3EC"/><w:insideH w:val="single" w:sz="4" w:color="E3E8EF"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join("")}</w:tblGrid>${filas}</w:tbl>`;
+  const h2=t=>`<w:p><w:pPr><w:pBdr><w:left w:val="single" w:sz="18" w:space="6" w:color="${DOC_ROJO}"/></w:pBdr><w:spacing w:before="240" w:after="100"/></w:pPr>${wRun(t,{sz:24,b:true,col:DOC_AZUL})}</w:p>`;
+  const sfilas=[];d.serv.forEach(g=>g.items.forEach((it,i)=>sfilas.push([i?"":g.g,it.n,it.v?String(it.v):""])));
+  const body=wTitulo("Informe mensual de ","servicios",d.mes)+wFicha([["Preparado por",d.nombre],["Puesto",d.puesto],["Mes",d.mes]])
+    +h2("Servicios por carrera")+tabla+wTxt(LEYENDA_INF,{sz:15,col:"6B7280",antes:60,desp:120})
+    +h2("Servicios ofrecidos")+wTabla(["Área","Servicio","Cantidad"],sfilas,[2700,5888,1500])
+    +wTxt("Cada visita cuenta por separado. Los números salen de las notas y atenciones rápidas del mes.",{sz:15,col:"6B7280",antes:60});
+  const out=new Uint8Array(await docxNotas(body));
+  const nom=`Informe_mensual_${d.mes.replace(/\s+/g,"_")}.docx`,tp="application/vnd.openxmlformats-officedocument.wordprocessingml.document";
+  if(ver){await abrirVisor({cifrado:false,meta:{nombre:nom,tipo:tp,paginas:true},datos:new TextEncoder().encode(informeVistaHTML()),_word:out});return}
+  descargar(nom,out,tp);toast("Informe descargado")};
+$("btnInfPDF").onclick=ev=>{const b=ev.currentTarget;try{prepINF();$("printArea").innerHTML='<div class="rp-print"></div>';const sh=$("printArea").firstChild.attachShadow({mode:"open"});sh.innerHTML=`<style>${RPD_CSS2}${INF_CSS}</style>`+infHTML();
+  document.body.classList.add("imp-inf");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("imp-inf"),500)},300)}catch(e){console.error(e);toast("No se pudo imprimir")}};
+aplicarModo();
 </script>
 </body>
 </html>
