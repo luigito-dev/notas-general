@@ -1220,6 +1220,10 @@ body.vs-abierto{overflow:hidden}
 .car-det summary{cursor:pointer;font-weight:600;color:var(--acento);padding:8px 2px}.car-lista{display:flex;flex-direction:column;gap:10px;margin-top:10px}.car-esc{background:var(--tinte);border-radius:12px;padding:8px}.car-cab,.car-fila{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;align-items:center}.car-cab input{font-weight:700;min-height:40px;margin:0}.car-fila{margin:6px 0 0 14px}.car-fila input{min-height:38px;font-size:14px;margin:0}.car-esc .btn-link{margin:6px 0 0 14px}
 body:not(.modo-acomodo) label:has(+#arAcomC),body:not(.modo-acomodo) #arAcomC,body:not(.modo-acomodo) label:has(+#qsAc),body:not(.modo-acomodo) #qsAc,body:not(.modo-acomodo) #dsCatW{display:none!important}
 @media(max-width:560px){.modo-sel{grid-template-columns:1fr}}
+.chip-area{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;cursor:pointer}.chip-area .ca-pt{width:8px;height:8px;border-radius:50%;background:var(--acento)}.chip-area .ca-fl{color:var(--muted);font-size:16px;line-height:1}
+body.modo-acomodo .chip-area .ca-pt{background:#E5112B}
+.tour-pasos{display:flex;gap:6px;margin-bottom:10px}.tour-pasos span{width:22px;height:4px;border-radius:2px;background:var(--line)}.tour-pasos span.act{background:var(--acento)}.tour-tx{line-height:1.55;margin:6px 0 4px}
+body:not(.area-univ) label[for=nnAnio],body:not(.area-univ) #nnAnio,body:not(.area-univ) label[for=arAnio],body:not(.area-univ) #arAnio,body:not(.area-univ) label[for=xdAnio],body:not(.area-univ) #xdAnio,body:not(.area-univ) label[for=qsAnio],body:not(.area-univ) #qsAnio,body:not(.area-univ) label[for=xdAnIng],body:not(.area-univ) #xdAnIng,body:not(.area-univ) #xlAnio{display:none!important}
 </style>
 </head>
 <body class="tema-pupr">
@@ -2122,7 +2126,7 @@ function redactarPlantilla(d){
   const F=fechaLarga(d.fecha);
   const nombre=d.estudiante||"[Nombre del estudiante]";
   let S=`${art(g)} ${nombre}`;
-  const apos=[d.numero&&`ID de estudiante ${d.numero}`,d.programa&&azar([`del programa de ${d.programa}`,`estudiante de ${d.programa}`])].filter(Boolean);
+  const apos=[d.numero&&`ID de estudiante ${d.numero}`,d.programa&&(typeof progFrase==="function"&&PERFIL.area!=="univ"?progFrase(d.programa):azar([`del programa de ${d.programa}`,`estudiante de ${d.programa}`]))].filter(Boolean);
   if(apos.length)S+=", "+apos.join(", ")+",";
   const atendido=generoTxt(g,"atendido","atendida","atendido(a)");
   const MODS={
@@ -5627,7 +5631,7 @@ const AREAS={
   cats:mkCats([["academica","Académica","#1F6FE5"],["conducta","Conducta","#F97316"],["personal","Personal","#EC4899"],["familia","Familia","#8B5CF6"],["vocacional","Vocacional","#14B8A6"],["seguimiento","Seguimiento","#22C55E"],["referido","Referido","#6366F1"]]),
   personas:mkPer([["edesp","Educación especial","#0369A1","🦽"],["nuevo","Nuevo ingreso","#B45309","🙋🏽"],["riesgo","Riesgo académico","#C2410C","⚠️"],["transferido","Transferido","#6D28D9","🚶🏽"],["graduando","Grado de transición","#312E81","🎓"]]),
   frases:["Reunión con encargado | se realizó reunión con el padre, madre o encargado","Hábitos de estudio | trabajamos hábitos de estudio","Manejo de emociones | trabajamos el manejo de emociones","Resolución de conflictos | trabajamos estrategias de resolución de conflictos","Orientación vocacional | ofrecí orientación vocacional","Referido a Trabajo Social | referid@ a Trabajo Social","Referido a Psicología | referid@ a Psicología","Se mostró receptiv@ | se mostró receptiv@ a la orientación","Contacto con el encargado | se acordó mantener comunicación con el encargado","Próxima cita en 1 semana | próxima cita en 1 semana"]},
- salud:{nombre:"Salud / Terapias",desc:"Terapias, evaluaciones, planes de tratamiento",termino:"paciente",
+ salud:{nombre:"Terapias",desc:"Terapias, evaluaciones, planes de tratamiento",termino:"paciente",
   tipos:mkTipos([["Evaluación inicial","evaluacion","evaluacion inicial, primera cita, admision","","realizar su evaluación inicial"],["Sesión de terapia","terapia","sesion, terapia, ejercicios","","recibir su sesión de terapia"],["Seguimiento","seguimiento","seguimiento","","dar seguimiento a su plan de tratamiento"],["Reevaluación","evaluacion","reevaluacion, progreso","","realizar una reevaluación"],["Orientación a familia o cuidador","familia","familia, cuidador, madre, padre, esposo, esposa","","ofrecer orientación a su familia o cuidador"],["Coordinación de servicios","coordinacion","coordinacion, medico, aseguradora, plan medico","","coordinar servicios"],["Referido","coordinacion","referid","","ser atendido como parte de un proceso de referido"],["Situación urgente","crisis","crisis, urgente, emergencia","Se documenta la situación para fines de seguimiento.","atender una situación urgente"],["Alta / cierre","seguimiento","alta, cierre, termino","Se le orientó sobre las recomendaciones a seguir tras el alta.","completar su proceso de alta"],["No se presentó / canceló","seguimiento","no se presento, cancelo, ausente","","documentar una cita no atendida"]]),
   cats:mkCats([["evaluacion","Evaluación","#1F6FE5"],["terapia","Terapia","#14B8A6"],["seguimiento","Seguimiento","#22C55E"],["familia","Familia","#8B5CF6"],["coordinacion","Coordinación","#F59E0B"],["crisis","Urgente","#EF4444"]]),
   personas:mkPer([["nuevo","Nuevo","#B45309","🙋🏽"],["pediatrico","Pediátrico","#0369A1","🧒🏽"],["mayor","Adulto mayor","#6D28D9","👵🏽"],["prioridad","Alta prioridad","#C2410C","⭐"],["alta","Dado de alta","#15803D","✅"]]),
@@ -5719,7 +5723,7 @@ function modalArea(cambio){let sel=cambio?PERFIL.area:"univ",term=cambio?PERFIL.
   $("areaTerm").onchange=e=>{term=e.target.value};if($("areaSub"))$("areaSub").onchange=e=>{sub=e.target.value};
   $("areaOk").onclick=()=>{const g=PERFIL.grafica,tAnt=PERFIL.termino;PERFIL=perfilDeArea(sel,term);PERFIL.grafica=g||"cat";if(sel==="univ")PERFIL.sub=sub;guardarPerfil();
     if(cambio||sel!=="univ"){cfg.frases=null;LS.set("ng_cfg",cfg)}
-    cerrarModal();if(tAnt!==term&&tAnt!=="estudiante"){location.reload();return}aplicarPerfil();toast("Listo: "+AREAS[sel].nombre)}};
+    cerrarModal();LS.set("ng_tour",true);location.reload()}};
   pintar();$("modal").hidden=false}
 (function primeraVez(){if(LS.get("ng_perfil",null))return;let n=0;const t=setInterval(()=>{n++;if(n>120){clearInterval(t);return}
   if($("modal").hidden&&LS.get("ng_aviso",null)&&((cfg.nombre||"").trim()||LS.get("ng_pidioNombre",false))){clearInterval(t);modalArea(false)}},1000)})();
@@ -5769,41 +5773,49 @@ setTimeout(aplicarPerfil,0);
 const PROG_ORIG=JSON.parse(JSON.stringify(PROG_INF));
 let PROG_RE_EXTRA=[];let CAR_AB=false;document.addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("car-det"))CAR_AB=e.target.open},true);
 function carrerasActuales(){return PROG_INF.map(([e,l])=>[e,l.map(x=>x[1])])}
-function aplicarCarreras(){const c=LS.get("ng_carreras",null);
-  if(c){let r=1;PROG_INF.splice(0,PROG_INF.length,...c.map(([e,l])=>[e,l.map(n=>[r++,n])]))}
+const PROG_DEF={univ:PROG_ORIG.map(([e,l])=>[e,l.map(x=>x[1])]),
+ escolar:[["Nivel elemental",["Kindergarten","1er grado","2do grado","3er grado","4to grado","5to grado"]],["Nivel intermedio",["6to grado","7mo grado","8vo grado"]],["Nivel superior",["9no grado","10mo grado","11mo grado","12mo grado"]]],
+ salud:[["Terapias",["Terapia física","Terapia ocupacional","Terapia del habla y lenguaje","Terapia psicológica","Terapia educativa"]],["Otros servicios",["Evaluación","Grupo de apoyo"]]],
+ social:[["Servicios a familias",["Familias con menores","Cuidado de adultos mayores","Personas con impedimentos"]],["Servicios comunitarios",["Vivienda","Alimentos","Salud mental","Empleo"]]],
+ blanco:[["Grupo de ejemplo",["Programa A","Programa B"]]]};
+const VOC_PROG={univ:["Carreras y programas","Programa","carrera"],escolar:["Grados","Grado","grado"],salud:["Tipos de terapia","Terapia","terapia"],social:["Programas","Programa","programa"],blanco:["Programas","Programa","programa"]};
+function vocProg(){return VOC_PROG[PERFIL.area]||VOC_PROG.blanco}
+function listaProgArea(){const t=LS.get("ng_programas",{}),a=PERFIL.area;if(t[a])return t[a];if(a==="univ"){const v=LS.get("ng_carreras",null);if(v)return v}return JSON.parse(JSON.stringify(PROG_DEF[a]||PROG_DEF.blanco))}
+function aplicarCarreras(){const c=listaProgArea();
+  {let r=1;PROG_INF.splice(0,PROG_INF.length,...c.map(([e,l])=>[e,l.map(n=>[r++,n])]))}
   PROG_RE_EXTRA.forEach(x=>{const i=PROG_RE.indexOf(x);if(i>=0)PROG_RE.splice(i,1)});PROG_RE_EXTRA=[];
   PROG_INF.forEach(([,l])=>l.forEach(([,n])=>{if(progDeTexto(n)!==n){const x=[new RegExp(sinAcento(n.toLowerCase()).replace(/[.*+?^${}()|[\]\\]/g,"\\$&")),n];PROG_RE.unshift(x);PROG_RE_EXTRA.push(x)}}))}
-function guardarCarreras(c,msg){LS.set("ng_carreras",c);aplicarCarreras();renderPersonalizar();if(msg)toast(msg)}
+function guardarCarreras(c,msg){const t=LS.get("ng_programas",{});t[PERFIL.area]=c;LS.set("ng_programas",t);aplicarCarreras();renderPersonalizar();if(msg)toast(msg)}
 function renombrarCarrera(viejo,nuevo){if(!viejo||viejo===nuevo)return;
   ["ng_notas","ng_breves"].forEach(k=>{const l=LS.get(k,[]);let ch=false;l.forEach(n=>{if(n.progInf===viejo){n.progInf=nuevo;ch=true}});if(ch)LS.set(k,l)});
   const t=LS.get("ng_expInfo",{});let ch=false;Object.values(t).forEach(r=>{if(r&&r.prog===viejo){r.prog=nuevo;ch=true}});if(ch)LS.set("ng_expInfo",t)}
 aplicarCarreras();
 
 function modoAcomodo(){return PERFIL.area==="univ"&&PERFIL.sub==="acomodo"}
-function aplicarModo(){const on=modoAcomodo();document.body.classList.toggle("modo-acomodo",on);
+function aplicarModo(){const on=modoAcomodo();document.body.classList.toggle("modo-acomodo",on);Object.keys(AREAS).forEach(k=>document.body.classList.toggle("area-"+k,PERFIL.area===k));pintarChipArea();
   const caja=document.querySelector(".informe-caja");if(caja){caja.hidden=!on;caja.style.cssText=on?"":"display:none!important"}}
-{const _ap=aplicarPerfil;aplicarPerfil=function(){_ap.apply(this,arguments);aplicarModo()}}
+{const _ap=aplicarPerfil;aplicarPerfil=function(){aplicarCarreras();_ap.apply(this,arguments);aplicarModo();vocDom(document.body)}}
 (function(){const c=document.querySelector(".informe-caja");if(!c)return;const h=c.querySelector(".hint");if(h)h.textContent="Servicios por carrera y acomodos razonables del mes, llenado con tus notas y atenciones rápidas.";
   const b=c.querySelector("b");if(b)b.textContent="Informe mensual de servicios"})();
 
 // ---- Personalizar: modo de universidad y carreras ----
-{const _rp=renderPersonalizar;renderPersonalizar=function(){_rp.apply(this,arguments);const el=$("persCaja");if(!el||PERFIL.area!=="univ")return;
+{const _rp=renderPersonalizar;renderPersonalizar=function(){_rp.apply(this,arguments);const el=$("persCaja");if(!el)return;const V=vocProg();
   const area=el.querySelector(".pers-area");
-  if(area)area.insertAdjacentHTML("afterend",`<label>Modo de trabajo</label><div class="modo-sel" role="radiogroup" aria-label="Modo de trabajo">${[["general","Universidad general","Notas generales de atención a estudiantes"],["acomodo","Acomodo razonable","Añade el informe mensual por carreras y los datos de acomodo"]].map(([k,t,d])=>`<button type="button" role="radio" data-modo="${k}" aria-checked="${(PERFIL.sub||"general")===k}" class="${(PERFIL.sub||"general")===k?"sel":""}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>`);
+  if(area&&PERFIL.area==="univ")area.insertAdjacentHTML("afterend",`<label>Modo de trabajo</label><div class="modo-sel" role="radiogroup" aria-label="Modo de trabajo">${[["general","Universidad general","Notas generales de atención a estudiantes"],["acomodo","Acomodo razonable","Añade el informe mensual por carreras y los datos de acomodo"]].map(([k,t,d])=>`<button type="button" role="radio" data-modo="${k}" aria-checked="${(PERFIL.sub||"general")===k}" class="${(PERFIL.sub||"general")===k?"sel":""}"><b>${t}</b><small>${d}</small></button>`).join("")}</div>`);
   const c=carrerasActuales();
-  el.children[0].insertAdjacentHTML("afterend",`<div class="card"><h2>Carreras y programas</h2><div class="hint" style="margin-top:-6px">Se usan al escoger el programa de cada estudiante y en el informe mensual. Si cambias el nombre de una carrera, las notas que ya la tenían se actualizan.</div>
-   <details class="car-det"${CAR_AB?" open":""}><summary>Ver y editar las carreras (${c.reduce((a,x)=>a+x[1].length,0)})</summary><div class="car-lista">${c.map(([e,l],ei)=>`<div class="car-esc" data-ei="${ei}"><div class="car-cab"><input class="car-nom-esc" value="${esc(e)}" aria-label="Escuela o departamento"><span class="pl-acc"><button type="button" data-carsub ${ei===0?"disabled":""} aria-label="Subir">↑</button><button type="button" data-carbaj ${ei===c.length-1?"disabled":""} aria-label="Bajar">↓</button><button type="button" data-cardel aria-label="Quitar escuela">✕</button></span></div>
-     ${l.map((n,ci)=>`<div class="car-fila" data-ci="${ci}"><input class="car-nom" value="${esc(n)}" aria-label="Carrera"><span class="pl-acc"><button type="button" data-carqui aria-label="Quitar carrera">✕</button></span></div>`).join("")}
-     <button type="button" class="btn-link" data-caradd>＋ Añadir carrera</button></div>`).join("")}</div>
-   <div class="btns"><button type="button" class="btn sec" data-caresc>＋ Añadir escuela o departamento</button>${LS.get("ng_carreras",null)?`<button type="button" class="btn-link" id="carRest">Volver a la lista original</button>`:""}</div></details></div>`);
+  el.children[0].insertAdjacentHTML("afterend",`<div class="card"><h2>${V[0]}</h2><div class="hint" style="margin-top:-6px">Aparecen al escoger ${V[2]==="terapia"?"la terapia":"el "+V[2]} de cada persona${PERFIL.area==="univ"?" y en el informe mensual":""}. Son ejemplos: cámbialos a tu gusto. Si cambias un nombre, las notas que ya lo tenían se actualizan.</div>
+   <details class="car-det"${CAR_AB?" open":""}><summary>Ver y editar (${c.reduce((a,x)=>a+x[1].length,0)})</summary><div class="car-lista">${c.map(([e,l],ei)=>`<div class="car-esc" data-ei="${ei}"><div class="car-cab"><input class="car-nom-esc" value="${esc(e)}" aria-label="Grupo"><span class="pl-acc"><button type="button" data-carsub ${ei===0?"disabled":""} aria-label="Subir">↑</button><button type="button" data-carbaj ${ei===c.length-1?"disabled":""} aria-label="Bajar">↓</button><button type="button" data-cardel aria-label="Quitar grupo">✕</button></span></div>
+     ${l.map((n,ci)=>`<div class="car-fila" data-ci="${ci}"><input class="car-nom" value="${esc(n)}" aria-label="Nombre"><span class="pl-acc"><button type="button" data-carqui aria-label="Quitar">✕</button></span></div>`).join("")}
+     <button type="button" class="btn-link" data-caradd>＋ Añadir</button></div>`).join("")}</div>
+   <div class="btns"><button type="button" class="btn sec" data-caresc>＋ Añadir grupo${PERFIL.area==="univ"?" (escuela o departamento)":""}</button>${(LS.get("ng_programas",{})[PERFIL.area]||(PERFIL.area==="univ"&&LS.get("ng_carreras",null)))?`<button type="button" class="btn-link" id="carRest">Volver a la lista original</button>`:""}</div></details></div>`);
   tDom(el)}}
 document.addEventListener("click",e=>{if(!e.target.closest)return;
   const m=e.target.closest("[data-modo]");if(m){PERFIL.sub=m.dataset.modo;guardarPerfil();aplicarPerfil();toast(PERFIL.sub==="acomodo"?"Modo: Acomodo razonable":"Modo: Universidad general");return}
   if(e.target.closest("#carRest")){const b=e.target.closest("#carRest");if(b.dataset.ok!=="1"){b.dataset.ok="1";b.textContent="Toca otra vez para confirmar (se reemplaza tu lista)";return}
-    localStorage.removeItem("ng_carreras");PROG_INF.splice(0,PROG_INF.length,...JSON.parse(JSON.stringify(PROG_ORIG)));aplicarCarreras();renderPersonalizar();toast("Lista original restaurada");return}
-  if(e.target.closest("[data-caresc]")){const c=carrerasActuales();c.push(["Nueva escuela",[]]);guardarCarreras(c);const l=$("persCaja").querySelectorAll(".car-nom-esc");const u=l[l.length-1];if(u){u.focus();u.select()}return}
+    const t=LS.get("ng_programas",{});delete t[PERFIL.area];LS.set("ng_programas",t);if(PERFIL.area==="univ")localStorage.removeItem("ng_carreras");aplicarCarreras();renderPersonalizar();toast("Lista original restaurada");return}
+  if(e.target.closest("[data-caresc]")){const c=carrerasActuales();c.push([PERFIL.area==="univ"?"Nueva escuela":"Nuevo grupo",[]]);guardarCarreras(c);const l=$("persCaja").querySelectorAll(".car-nom-esc");const u=l[l.length-1];if(u){u.focus();u.select()}return}
   const esc_=e.target.closest(".car-esc");if(!esc_)return;const c=carrerasActuales(),ei=+esc_.dataset.ei;
-  if(e.target.closest("[data-caradd]")){c[ei][1].push("Nueva carrera");guardarCarreras(c);const f=$("persCaja").querySelectorAll(`.car-esc[data-ei="${ei}"] .car-nom`);const u=f[f.length-1];if(u){u.focus();u.select()}return}
+  if(e.target.closest("[data-caradd]")){c[ei][1].push("Nuevo");guardarCarreras(c);const f=$("persCaja").querySelectorAll(`.car-esc[data-ei="${ei}"] .car-nom`);const u=f[f.length-1];if(u){u.focus();u.select()}return}
   if(e.target.closest("[data-carsub]")&&ei>0){[c[ei-1],c[ei]]=[c[ei],c[ei-1]];guardarCarreras(c);return}
   if(e.target.closest("[data-carbaj]")&&ei<c.length-1){[c[ei+1],c[ei]]=[c[ei],c[ei+1]];guardarCarreras(c);return}
   const d=e.target.closest("[data-cardel],[data-carqui]");if(d){if(d.dataset.ok!=="1"){d.dataset.ok="1";d.textContent="¿Quitar?";d.classList.add("conf");setTimeout(()=>{if(d.isConnected){d.dataset.ok="";d.textContent="✕";d.classList.remove("conf")}},3000);return}
@@ -5811,7 +5823,7 @@ document.addEventListener("click",e=>{if(!e.target.closest)return;
 document.addEventListener("change",e=>{const t=e.target;if(!t.classList)return;
   if(t.classList.contains("car-nom-esc")||t.classList.contains("car-nom")){const v=t.value.trim();if(!v){toast("El nombre no puede quedar vacío");renderPersonalizar();return}
     const c=carrerasActuales(),ei=+t.closest(".car-esc").dataset.ei;
-    if(t.classList.contains("car-nom-esc"))c[ei][0]=v;else{const ci=+t.closest(".car-fila").dataset.ci;const viejo=c[ei][1][ci];if(c.some(([,l],i)=>l.some((n,j)=>n===v&&!(i===ei&&j===ci)))){toast("Esa carrera ya está en la lista");renderPersonalizar();return}c[ei][1][ci]=v;renombrarCarrera(viejo,v)}
+    if(t.classList.contains("car-nom-esc"))c[ei][0]=v;else{const ci=+t.closest(".car-fila").dataset.ci;const viejo=c[ei][1][ci];if(c.some(([,l],i)=>l.some((n,j)=>n===v&&!(i===ei&&j===ci)))){toast("Ese nombre ya está en la lista");renderPersonalizar();return}c[ei][1][ci]=v;renombrarCarrera(viejo,v)}
     guardarCarreras(c,"Guardado")}});
 
 // ---- Informe mensual de servicios con el diseño de Notas ----
@@ -5853,6 +5865,34 @@ informeWord=async function(ver){await cargarJSZip();const d=infDatos();
 $("btnInfPDF").onclick=ev=>{const b=ev.currentTarget;try{prepINF();$("printArea").innerHTML='<div class="rp-print"></div>';const sh=$("printArea").firstChild.attachShadow({mode:"open"});sh.innerHTML=`<style>${RPD_CSS2}${INF_CSS}</style>`+infHTML();
   document.body.classList.add("imp-inf");setTimeout(()=>{window.print();setTimeout(()=>document.body.classList.remove("imp-inf"),500)},300)}catch(e){console.error(e);toast("No se pudo imprimir")}};
 aplicarModo();
+
+// ---- Nombre del campo "Programa" según el área (Grado, Terapia...) ----
+function vocDom(root){const w=vocProg()[1];if(w==="Programa"||!root)return;const re=/^(\s*)(Programa|Sin programa)(\s*)$/;
+  const fix=n=>{const m=n.nodeValue.match(re);if(m)n.nodeValue=m[1]+(m[2]==="Programa"?w:"Sin "+w.toLowerCase())+m[3]};
+  if(root.nodeType===3){fix(root);return}if(root.nodeType!==1||root.closest('[contenteditable="true"],textarea,script,style'))return;
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode())if(/rograma/.test(n.nodeValue))fix(n);
+  root.querySelectorAll('[aria-label="Programa"]').forEach(e=>e.setAttribute("aria-label",w));
+  root.querySelectorAll("option").forEach(o=>{if(o.textContent==="Todos los programas")o.textContent="Todos";if(o.textContent==="Escoge el programa")o.textContent="Escoge"})}
+new MutationObserver(ms=>{if(vocProg()[1]==="Programa")return;ms.forEach(m=>m.addedNodes.forEach(vocDom))}).observe(document.body,{childList:true,subtree:true});
+
+// ---- Etiqueta en Inicio con el área y el modo (toca para cambiar) ----
+function pintarChipArea(){let c=$("chipArea");const ini=$("tab-inicio");if(!ini)return;
+  if(!c){ini.insertAdjacentHTML("afterbegin",'<button type="button" id="chipArea" class="chip-area" title="Cambiar área o modo"></button>');c=$("chipArea")}
+  const A=AREAS[PERFIL.area]||AREAS.univ;c.innerHTML=`<span class="ca-pt" aria-hidden="true"></span>${esc(A.nombre)}${PERFIL.area==="univ"?" · "+(modoAcomodo()?"Acomodo razonable":"General"):""}<span class="ca-fl" aria-hidden="true">›</span>`}
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#chipArea")){irTab("plantillas");setTimeout(()=>{const x=$("persCaja");if(x)x.scrollIntoView({block:"start"})},80)}});
+
+function progFrase(p){return PERFIL.area==="escolar"?"de "+p:PERFIL.area==="salud"?"en "+p:"del programa "+p}
+// ---- Pequeño tour después de escoger el área ----
+function tourArea(){const A=AREAS[PERFIL.area]||AREAS.univ,V=vocProg(),term=TERM()[1];
+  const pasos=[["Listo: "+A.nombre,`La app ya tiene <b>ejemplos</b> para empezar: frases frecuentes, tipos de gestión, categorías y ${V[0].toLowerCase()}. Son una guía: todo se puede cambiar.`],
+   ["Dónde se cambia todo",`Ve a <b>Más → Personalizar</b>. Ahí editas tus listas, la palabra para las personas que atiendes (ahora: <b>${term}</b>) y lo que muestra la gráfica de inicio.`],
+   PERFIL.area==="univ"?["Dos modos de trabajo",`En Personalizar escoges <b>Universidad general</b> para notas de atención a estudiantes, o <b>Acomodo razonable</b>, que añade el informe mensual por carreras y los datos de acomodo.`]:[V[0],`En Personalizar, sección <b>${V[0]}</b>, pones ${PERFIL.area==="escolar"?"los grados":PERFIL.area==="salud"?"las terapias":"los programas"} con los que trabajas. Se escogen en el expediente de cada persona.`],
+   ["Cambiar de área",`Toca la etiqueta de arriba en Inicio o ve a Personalizar → <b>Cambiar de área</b>. Tus notas no se borran.`]];
+  let i=0;const pinta=()=>{const [t,x]=pasos[i];$("modalCont").innerHTML=`<div class="tour-pasos">${pasos.map((_,j)=>`<span class="${j===i?"act":""}"></span>`).join("")}</div><h3>${esc(t)}</h3><p class="tour-tx">${x}</p>
+    <div class="btns">${i<pasos.length-1?`<button class="btn" id="tourSig">Siguiente</button><button class="btn sec" id="tourFin">Saltar</button>`:`<button class="btn" id="tourIr">Ir a Personalizar</button><button class="btn sec" id="tourFin">Empezar a usar</button>`}</div>`;
+    if($("tourSig"))$("tourSig").onclick=()=>{i++;pinta()};$("tourFin").onclick=()=>cerrarModal();if($("tourIr"))$("tourIr").onclick=()=>{cerrarModal();irTab("plantillas")}};
+  pinta();$("modal").hidden=false}
+if(LS.get("ng_tour",false)){localStorage.removeItem("ng_tour");setTimeout(()=>{if($("modal").hidden)tourArea()},900)}
 </script>
 </body>
 </html>
