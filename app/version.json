@@ -1,7 +1,7 @@
 {
- "versionCode": 3,
- "versionName": "1.2",
+ "versionCode": 4,
+ "versionName": "1.3",
  "url": "https://luigito-dev.github.io/notas-general/app/Notas-General.apk",
- "notas": "Cada área con sus propios documentos para llenar y firmar. Terapias: individual, pareja, familia y grupo. En Escolar se usa Materia o clase. Ya no salen cosas de universidad en las otras áreas.",
+ "notas": "Entrada del logo más limpia. Puedes subir tu propio documento (PDF o foto) en cada formulario y la app lo usa al llenar y firmar.",
  "fecha": "2026-12-26"
 }
