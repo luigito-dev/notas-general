@@ -1229,6 +1229,22 @@ body:not(.area-univ):not(.area-escolar) .nn-cu,body:not(.area-univ) .nn-se,body:
 .fm-txt,.hj-txt{line-height:1.5;color:var(--ink);margin:8px 0;font-size:14px}body:not(.area-univ) .solo-univ{display:none!important}.ar-ges{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
 .mb-ops{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}.mb-prev{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:6px 0 12px;max-width:520px}.mb-prev img{display:block;width:100%}.mb-hoja{height:70px;background:repeating-linear-gradient(#fff 0 14px,#EEF1F5 14px 16px);margin:6px 7%}.mb-paso{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:10px}
 .mis-docs-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--tinte)}
+#cfgMenu{max-width:640px}.cfg-perfil,.cfg-fila{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer;font:inherit}
+.cfg-perfil{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+.cfg-av{width:46px;height:46px;border-radius:50%;background:var(--acento);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;flex:none}
+.cfg-grupo{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:12px;overflow:hidden}.cfg-gt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding:12px 16px 2px}
+.cfg-fila{padding:12px 16px;border-top:1px solid var(--line)}.cfg-gt+.cfg-fila{border-top:0}.cfg-fila:hover,.cfg-perfil:hover{background:var(--tinte)}
+.cfg-ic2{width:36px;height:36px;border-radius:10px;background:var(--tinte);color:var(--acento);display:flex;align-items:center;justify-content:center;flex:none}
+.cfg-tx{flex:1;min-width:0}.cfg-tx b{display:block;font-size:15px;font-weight:600}.cfg-tx small{display:block;color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cfg-fl2{color:var(--muted);font-size:20px}
+#cfgPant{max-width:760px}.cfg-atras{background:none;border:0;color:var(--acento);font-weight:600;font-size:14px;cursor:pointer;padding:4px 0;margin-bottom:6px}#cfgPT{margin:2px 0 4px;font-size:22px}#cfgPD{margin:0 0 12px}
+#cfgPB details.cfg-sec{border:0;background:var(--card);border-radius:16px;margin-bottom:12px}#cfgPB details.cfg-sec>summary{display:none}
+#cfgPant[data-p=area] #persCaja>[data-pc]:not([data-pc=area]){display:none}#cfgPant[data-p=listas] #persCaja>[data-pc=area]{display:none}
+.cfg-viejo{display:none!important}
+.fc-lista{display:flex;flex-direction:column;gap:6px;margin-top:8px}.fc-it{display:grid;grid-template-columns:1fr 120px;gap:10px;align-items:center;background:var(--tinte);border-radius:10px;padding:6px 10px}.fc-it input{margin:0;min-height:38px}
+.cb-res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.cb-res>div{background:var(--tinte);border-radius:12px;padding:10px}.cb-res small{display:block;color:var(--muted);font-size:12px}.cb-res b{font-size:18px}.cb-pen{color:#B45309}
+.cb-fila{display:flex;align-items:center;gap:10px;width:100%;background:none;border:0;border-top:1px solid var(--line);padding:10px 2px;text-align:left;cursor:pointer;color:var(--ink);font:inherit}.cb-fila:first-child{border-top:0}
+.cb-tx{flex:1}.cb-tx b,.cb-mo b{display:block;font-size:14.5px}.cb-tx small{color:var(--muted);font-size:12.5px}.cb-mo{text-align:right}.cb-e{font-size:12px;font-weight:600}.cb-pagado{color:#15803D}.cb-pendiente{color:#B45309}.cb-no{color:var(--muted)}
+.ehr-cobro{display:flex;align-items:center;gap:8px;margin:8px 0;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--tinte);color:var(--ink);cursor:pointer;font:inherit;font-size:13.5px}
 </style>
 </head>
 <body class="tema-pupr">
@@ -3414,7 +3430,7 @@ if(cfg.diseno!==3){cfg.tema="pupr";cfg.modo="claro";cfg.diseno=3;LS.set("ng_cfg"
 
 
 // ================== INICIO ==================
-const TITULOS={nueva:"",historial:"Mis Notas",calendario:"Calendario",resumen:"Informes",documentos:"Documentos",carpetas:"Expedientes",plantillas:"Personalizar",archivos:"Archivos",config:"Configuración",ayuda:"Ayuda"};
+const TITULOS={nueva:"",historial:"Mis Notas",calendario:"Calendario",resumen:"Informes",documentos:"Documentos",carpetas:"Expedientes",plantillas:"Configuración",archivos:"Archivos",config:"Configuración",ayuda:"Ayuda"};
 function encabezadoDe(t){
   const h=document.querySelector(".encabezado h1"),sub=document.querySelector(".encabezado .sub"),ra=document.querySelector(".encabezado .subraya");
   if(t==="inicio"){h.innerHTML='¡Hola, <span id="saludoNombre" role="button" tabindex="0" title="Toca para escribir tu nombre"></span>!';renderPerfil();sub.hidden=false;ra.style.display=""}
@@ -5894,12 +5910,12 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#ch
 // ---- Pequeño tour después de escoger el área ----
 function tourArea(){const A=AREAS[PERFIL.area]||AREAS.univ,V=vocProg(),term=TERM()[1];
   const pasos=[["Listo: "+A.nombre,`La app ya tiene <b>ejemplos</b> para empezar: frases frecuentes, tipos de gestión, categorías y ${V[0].toLowerCase()}. Son una guía: todo se puede cambiar.`],
-   ["Dónde se cambia todo",`Ve a <b>Más → Personalizar</b>. Ahí editas tus listas, la palabra para las personas que atiendes (ahora: <b>${term}</b>) y lo que muestra la gráfica de inicio.`],
-   PERFIL.area==="univ"?["Dos modos de trabajo",`En Personalizar escoges <b>Universidad general</b> para notas de atención a estudiantes, o <b>Acomodo razonable</b>, que añade el informe mensual por carreras y los datos de acomodo.`]:[V[0],`En Personalizar, sección <b>${V[0]}</b>, pones ${PERFIL.area==="escolar"?"los grados":PERFIL.area==="salud"?"las terapias":"los programas"} con los que trabajas. Se escogen en el expediente de cada persona.`],
-   ["Cambiar de área",`Toca la etiqueta de arriba en Inicio o ve a Personalizar → <b>Cambiar de área</b>. Tus notas no se borran.`]];
+   ["Dónde se cambia todo",`Ve a <b>Más → Configuración</b>. Ahí están tu perfil, tu membrete, cómo se escriben tus notas, tus documentos y tus listas. La palabra para las personas que atiendes (ahora: <b>${term}</b>) está en <b>Tipo de profesional</b>.`],
+   PERFIL.area==="univ"?["Dos modos de trabajo",`En Configuración → <b>Tipo de profesional</b> escoges <b>Universidad general</b> para notas de atención a estudiantes, o <b>Acomodo razonable</b>, que añade el informe mensual por carreras y los datos de acomodo.`]:[V[0],`En Configuración → <b>Listas y categorías</b>, sección <b>${V[0]}</b>, pones ${PERFIL.area==="escolar"?"los grados":PERFIL.area==="salud"?"las terapias":"los programas"} con los que trabajas. Se escogen en el expediente de cada persona.`],
+   ["Cambiar de área",`Toca la etiqueta de arriba en Inicio o ve a Configuración → <b>Tipo de profesional</b>. Tus notas no se borran.`]];
   let i=0;const pinta=()=>{const [t,x]=pasos[i];$("modalCont").innerHTML=`<div class="tour-pasos">${pasos.map((_,j)=>`<span class="${j===i?"act":""}"></span>`).join("")}</div><h3>${esc(t)}</h3><p class="tour-tx">${x}</p>
-    <div class="btns">${i<pasos.length-1?`<button class="btn" id="tourSig">Siguiente</button><button class="btn sec" id="tourFin">Saltar</button>`:`<button class="btn" id="tourIr">Ir a Personalizar</button><button class="btn sec" id="tourFin">Empezar a usar</button>`}</div>`;
-    if($("tourSig"))$("tourSig").onclick=()=>{i++;pinta()};$("tourFin").onclick=()=>cerrarModal();if($("tourIr"))$("tourIr").onclick=()=>{cerrarModal();irTab("plantillas")}};
+    <div class="btns">${i<pasos.length-1?`<button class="btn" id="tourSig">Siguiente</button><button class="btn sec" id="tourFin">Saltar</button>`:`<button class="btn" id="tourIr">Ir a Configuración</button><button class="btn sec" id="tourFin">Empezar a usar</button>`}</div>`;
+    if($("tourSig"))$("tourSig").onclick=()=>{i++;pinta()};$("tourFin").onclick=()=>cerrarModal();if($("tourIr"))$("tourIr").onclick=()=>{cerrarModal();irTab("config")}};
   pinta();$("modal").hidden=false}
 const TOUR_PEND=!!LS.get("ng_tour",false);if(TOUR_PEND){localStorage.removeItem("ng_tour");setTimeout(()=>{if($("modal").hidden)tourArea()},900)}
 
@@ -6582,6 +6598,141 @@ document.addEventListener("click",async e=>{if(!e.target.closest)return;const id
   if(id==="mbCrear"){MB.nombre=$("mbNom").value.trim();MB.lineas=$("mbL1").value.split(/\n/).map(x=>x.trim()).filter(Boolean).slice(0,3);MB.color=$("mbCol").value;MB.pieTxt="";
     if(!MB.nombre&&!MB.logo){toast("Escribe el nombre o sube tu logo");return}const g=await crearMembrete(MB);MB.cab=g.cab;MB.pie=g.pie;MB.modo="propio";MB.fuente="creado";LS.set("ng_membrete",MB);aplicarMembrete();pintarMembrete();toast("Membrete creado")}});
 aplicarMembrete();pintarMembrete();
+</script>
+<script>
+// ===================== CONFIGURACIÓN NUEVA (perfil, práctica, notas y documentos, facturación) =====================
+(function(){
+const IC={perfil:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/>',area:'<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>',membrete:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 8h16M8 13h8M8 17h5"/>',
+ clave:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',notas:'<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/>',docs:'<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 14l2 2 4-4"/>',
+ listas:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>',ayudas:'<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
+ tarifas:'<path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',cobros:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>',
+ apariencia:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/>',legal:'<circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k]||""}</svg>`;
+// ---- Facturación (datos) ----
+window.FACT=LS.get("ng_fact",{activa:false,moneda:"$",general:"",tarifas:{},prox:1,pie:"Gracias por su pago.",metodos:["Efectivo","ATH Móvil","Tarjeta","Cheque","Transferencia","Plan médico"]});
+const gFact=()=>LS.set("ng_fact",FACT);
+const dinero=v=>{const n=parseFloat(String(v||"").replace(/[^0-9.]/g,""));return isNaN(n)?0:n};
+const fmt=v=>FACT.moneda+dinero(v).toLocaleString("es-PR",{minimumFractionDigits:2,maximumFractionDigits:2});
+const tarifaDe=n=>{const t=FACT.tarifas[n.tipoId];return t!==undefined&&t!==""?t:FACT.general};
+const cobroDe=n=>n.cobro||{monto:tarifaDe(n),estado:"pendiente",metodo:"",fechaPago:""};
+// ---- Pantallas ----
+const PANT={
+ perfil:{t:"Mi perfil",d:"Tu nombre, puesto y licencia salen debajo de tu firma en las notas y documentos.",el:["#secFirma"]},
+ area:{t:"Tipo de profesional",d:"Escoge tu profesión. Con eso la app prepara tus plantillas, listas y documentos.",el:["#persCaja"]},
+ membrete:{t:"Membrete y logo",d:"Lo que sale arriba y abajo en todo lo que imprimes o descargas.",el:["#secMembrete"]},
+ clave:{t:"Contraseña",d:"Protege tus notas con una contraseña en este dispositivo.",el:["#secClave"]},
+ notas:{t:"Cómo se escriben mis notas",d:"El modelo que usa la app para redactar tus notas y las frases que usas a menudo.",el:["[data-pl=modelo]","[data-pl=frases]"]},
+ docs:{t:"Documentos",d:"Las listas de cotejo y los formularios de cada gestión. Aquí también subes tus propios documentos.",el:["#secListas"]},
+ listas:{t:"Listas y categorías",d:"Opcional. La app ya trae estas listas preparadas para tu profesión; cámbialas solo si lo necesitas.",el:["#persCaja"]},
+ ayudas:{t:"Ayudas para escribir",d:"Herramientas opcionales para escribir más rápido.",el:["#secRedaccion","#secDictado","#secIA"]},
+ tarifas:{t:"Tarifas y recibos",d:"Lleva el control de lo que cobras por tus servicios y entrega recibos con tu membrete.",el:["#factCaja"]},
+ cobros:{t:"Cobros",d:"Lo que has cobrado y lo que está pendiente.",el:["#cobrosCaja"]},
+ apariencia:{t:"Apariencia",d:"",el:["#secColor"]},
+ legal:{t:"Aviso legal y privacidad",d:"",el:["#secLegal"]}};
+const tab=$("tab-config");
+// Pasar lo de Personalizar a Configuración
+const pool=document.createElement("div");pool.id="cfgPool";pool.hidden=true;tab.appendChild(pool);
+const plant=$("tab-plantillas");if(plant){[...plant.children].forEach(c=>{const h=c.querySelector&&c.querySelector("h2");if(h&&/Modelo de nota/.test(h.textContent))c.dataset.pl="modelo";if(h&&/Frases frecuentes/.test(h.textContent))c.dataset.pl="frases";pool.appendChild(c)})}
+[...tab.querySelectorAll("details.cfg-sec")].forEach(d=>pool.appendChild(d));
+pool.insertAdjacentHTML("beforeend",'<div id="factCaja"></div><div id="cobrosCaja"></div>');
+[...tab.children].forEach(c=>{if(c!==pool&&c.id!=="cfgMenu"&&c.id!=="cfgPant")c.classList.add("cfg-viejo")});
+tab.insertAdjacentHTML("afterbegin",'<div id="cfgMenu"></div><div id="cfgPant" hidden><button type="button" class="cfg-atras" id="cfgAtras">‹ Configuración</button><h2 id="cfgPT"></h2><div class="hint" id="cfgPD"></div><div id="cfgPB"></div></div>');
+const navP=document.querySelector('nav [data-tab="plantillas"]');if(navP)navP.hidden=true;
+let ACTUAL=null;
+function cerrarPant(){if(!ACTUAL)return;[...$("cfgPB").children].forEach(c=>pool.appendChild(c));ACTUAL=null;$("cfgPant").hidden=true;$("cfgMenu").hidden=false;pintarMenu()}
+window.abrirCfg=function(k){const P=PANT[k];if(!P)return;cerrarPant();ACTUAL=k;$("cfgPT").textContent=P.t;$("cfgPD").textContent=P.d;$("cfgPD").hidden=!P.d;
+  P.el.forEach(sel=>{const e=document.querySelector(sel);if(e){$("cfgPB").appendChild(e);if(e.tagName==="DETAILS")e.open=true}});
+  $("cfgPant").dataset.p=k;$("cfgMenu").hidden=true;$("cfgPant").hidden=false;
+  if(k==="area"||k==="listas"){try{renderPersonalizar()}catch(e){}}if(k==="tarifas")pintarFact();if(k==="cobros")pintarCobros();if(k==="membrete"){try{pintarMembrete()}catch(e){}}
+  try{tDom($("cfgPant"));vocDom($("cfgPant"))}catch(e){}window.scrollTo(0,0)};
+$("cfgAtras").onclick=cerrarPant;
+// Etiquetar las tarjetas de Personalizar para mostrar cada una en su pantalla
+{const _rp=renderPersonalizar;renderPersonalizar=function(){_rp.apply(this,arguments);const el=$("persCaja");if(!el)return;
+  [...el.children].forEach(c=>{const h=(c.querySelector("h2")||{}).textContent||"";c.dataset.pc=/Tu área/.test(h)?"area":/Tipos de gestión/.test(h)?"tipos":/Categorías/.test(h)?"cats":/Tipos de persona/.test(h)?"personas":c.querySelector(".car-lista,.car-det")?"progs":"otro"});
+  const ej=el.querySelector(".ej-caja");if(ej){const d=document.createElement("div");d.className="card";d.dataset.pc="ej";d.appendChild(ej);el.appendChild(d)}
+  const a=el.querySelector('[data-pc=area] h2');if(a)a.textContent="Tu profesión";const A2=AREAS[PERFIL.area]||{};const pb=el.querySelector(".pers-area b");if(pb&&A2.prof)pb.textContent=A2.prof;const cb=$("persCambiarArea");if(cb)cb.textContent="Cambiar de profesión";
+  if(ACTUAL==="area"||ACTUAL==="listas")pintarMenu()}}
+// Menú principal
+function fila(k,titulo,sub){return `<button type="button" class="cfg-fila" data-cfg="${k}"><span class="cfg-ic2">${svg(k)}</span><span class="cfg-tx"><b>${esc(titulo)}</b>${sub?`<small>${esc(sub)}</small>`:""}</span><span class="cfg-fl2" aria-hidden="true">›</span></button>`}
+function grupo(t,filas){return `<div class="cfg-grupo"><div class="cfg-gt">${esc(t)}</div>${filas.join("")}</div>`}
+function pintarMenu(){const m=$("cfgMenu");if(!m)return;const ak=$("apkRevisar"),akc=ak&&ak.closest(".card");const A=AREAS[PERFIL.area]||AREAS.univ;let docsN=0;try{docsN=Object.values(LS.get(PERFIL.area==="univ"?"ng_listasDoc":"ng_listasDoc_"+PERFIL.area,null)||LISTAS_AREA[PERFIL.area]||LISTAS_DEF).flat().length}catch(e){}
+  const ini=(cfg.nombre||"").split(/\s+/).filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase()||"·";
+  const pend=FACT.activa?LS.get("ng_notas",[]).filter(n=>!n.ejemplo&&cobroDe(n).estado==="pendiente"&&dinero(cobroDe(n).monto)>0).length:0;
+  let fr=0;try{fr=listaFrases().length}catch(e){}
+  m.innerHTML=`<button type="button" class="cfg-perfil" data-cfg="perfil"><span class="cfg-av">${esc(ini)}</span><span class="cfg-tx"><b>${esc(cfg.nombre||"Tu nombre")}</b><small>${esc(puestoLic()||"Toca para completar tu perfil")}</small></span><span class="cfg-fl2" aria-hidden="true">›</span></button>`
+   +grupo("Mi práctica",[fila("area","Tipo de profesional",(A.prof||A.nombre)+(PERFIL.area==="univ"?" · "+(PERFIL.sub==="acomodo"?"Acomodo razonable":"General"):"")+" · "+TERM()[1]),fila("membrete","Membrete y logo",MB.modo==="propio"?(MB.nombre||"Mi membrete"):"Diseño de Notas"),fila("clave","Contraseña",(typeof CIFRA!=="undefined"&&CIFRA&&CIFRA.activa)?"Activada":"Sin contraseña")])
+   +grupo("Notas y documentos",[fila("notas","Cómo se escriben mis notas",((FORMATOS[cfg.formato]||FORMATOS.pirp).nombre)+" · "+fr+" frases"),fila("docs","Documentos",docsN+" documentos"+(MIS_DOCS_N()?" · "+MIS_DOCS_N()+" míos":"")),fila("listas","Listas y categorías",PERFIL.tipos.length+" tipos de gestión · "+PERFIL.cats.length+" categorías"),fila("ayudas","Ayudas para escribir","Dictado, corrección e IA local")])
+   +grupo("Facturación",[fila("tarifas","Tarifas y recibos",FACT.activa?"Activada"+(FACT.general?" · "+fmt(FACT.general)+" por sesión":""):"Desactivada"),FACT.activa?fila("cobros","Cobros",pend?pend+" pendientes":"Todo al día"):""].filter(Boolean))
+   +grupo("Preferencias",[fila("apariencia","Apariencia",(cfg.modo==="claro"?"Claro":"Oscuro")),fila("legal","Aviso legal y privacidad","")]);if(akc)m.appendChild(akc)}
+const MIS_DOCS_N=()=>{try{const t=document.querySelector("#misDocCuenta");const m=t&&t.textContent.match(/\d+/);return m?+m[0]:0}catch(e){return 0}};
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cfg]");if(b)abrirCfg(b.dataset.cfg)});
+// Ir a Personalizar ahora abre Configuración
+{const _it=irTab;irTab=function(t){if(t==="plantillas"){_it.call(this,"config");setTimeout(()=>abrirCfg("area"),20);return}const r=_it.apply(this,arguments);if(t==="config"){if(ACTUAL)cerrarPant();else pintarMenu()}return r}}
+document.addEventListener("click",e=>{const n=e.target.closest&&e.target.closest('[data-tab="config"]');if(n){setTimeout(()=>{if(ACTUAL)cerrarPant();pintarMenu()},10)}},true);
+// ---- Tipo de profesional primero (como TherapyNotes) ----
+const PROF={univ:"Consejero universitario",escolar:"Consejero escolar",salud:"Psicólogo, consejero o terapeuta",social:"Trabajador social",blanco:"Otro profesional"};
+Object.keys(PROF).forEach(k=>{if(AREAS[k])AREAS[k].prof=PROF[k]});
+{const _ma=modalArea;window.modalArea=modalArea=function(c){_ma(c);const fix=()=>{const h=$("modalCont").querySelector("h3");if(h)h.textContent=c?"Cambiar de profesión":"¿Qué tipo de profesional eres?";
+  const hi=$("modalCont").querySelector(".hint");if(hi)hi.textContent="Según tu profesión, la app prepara tus plantillas de notas, listas, gráficas y documentos. Después puedes cambiar todo en Configuración.";
+  $("modalCont").querySelectorAll("[data-area]").forEach(b=>{const k=b.dataset.area;const bb=b.querySelector("b"),sm=b.querySelector("small");if(bb&&PROF[k])bb.textContent=PROF[k];if(sm&&AREAS[k])sm.textContent=AREAS[k].desc});
+  $("modalCont").querySelectorAll("[data-area]").forEach(b=>b.addEventListener("click",()=>setTimeout(fix,0)))};fix()}}
+// ---- Facturación: pantalla de tarifas ----
+function pintarFact(){const el=$("factCaja");if(!el)return;
+  el.innerHTML=`<div class="card"><label class="chk"><input type="checkbox" id="fcAct" ${FACT.activa?"checked":""}> Llevar el control de cobros de mis servicios</label>
+   <div class="hint">Al activarlo, cada nota puede tener su cobro (monto, si está pagado y cómo) y puedes entregar un recibo en PDF con tu membrete.</div></div>
+   <div ${FACT.activa?"":"hidden"}>
+   <div class="card"><h2>Tarifas</h2><div class="row"><div><label for="fcMon">Moneda</label><input id="fcMon" value="${esc(FACT.moneda)}" maxlength="4"></div><div><label for="fcGen">Tarifa por sesión</label><input id="fcGen" inputmode="decimal" value="${esc(FACT.general)}" placeholder="Ej. 75.00"></div></div>
+    <div class="hint">Si un tipo de servicio cuesta diferente, escríbelo abajo. Si lo dejas vacío, se usa la tarifa por sesión.</div>
+    <div class="fc-lista">${PERFIL.tipos.map(t=>`<div class="fc-it"><span>${esc(t.label)}</span><input data-fct="${esc(t.id)}" inputmode="decimal" value="${esc(FACT.tarifas[t.id]||"")}" placeholder="${esc(FACT.general||"—")}" aria-label="Tarifa de ${esc(t.label)}"></div>`).join("")||'<div class="hint">Añade tipos de gestión en Listas y categorías para ponerles tarifa.</div>'}</div></div>
+   <div class="card"><h2>Recibos</h2><label for="fcProx">Próximo número de recibo</label><input id="fcProx" inputmode="numeric" value="${esc(FACT.prox)}">
+    <label for="fcMet">Formas de pago que aceptas (separadas por coma)</label><input id="fcMet" value="${esc(FACT.metodos.join(", "))}">
+    <label for="fcPie">Texto al pie del recibo</label><input id="fcPie" value="${esc(FACT.pie||"")}" placeholder="Ej. Gracias por su pago."></div></div>`}
+document.addEventListener("change",e=>{const t=e.target;if(!t||!t.closest||!t.closest("#factCaja"))return;
+  if(t.id==="fcAct"){FACT.activa=t.checked;gFact();pintarFact();toast(t.checked?"Cobros activados":"Cobros desactivados");return}
+  if(t.id==="fcMon")FACT.moneda=t.value.trim()||"$";if(t.id==="fcGen")FACT.general=t.value.trim();if(t.id==="fcProx")FACT.prox=Math.max(1,parseInt(t.value)||1);
+  if(t.id==="fcMet")FACT.metodos=t.value.split(",").map(x=>x.trim()).filter(Boolean);if(t.id==="fcPie")FACT.pie=t.value.trim();
+  if(t.dataset.fct!==undefined){FACT.tarifas[t.dataset.fct]=t.value.trim()}gFact();toast("Guardado");if(t.id==="fcGen"||t.id==="fcMon")pintarFact()});
+// ---- Cobros ----
+let COB_MES=isoDe(new Date()).slice(0,7),COB_F="todos";
+function pintarCobros(){const el=$("cobrosCaja");if(!el)return;const ns=LS.get("ng_notas",[]).filter(n=>(n.fecha||"").startsWith(COB_MES)).sort((a,b)=>(b.fecha+b.hora).localeCompare(a.fecha+a.hora));
+  let cob=0,pen=0;ns.forEach(n=>{const c=cobroDe(n);if(c.estado==="pagado")cob+=dinero(c.monto);else if(c.estado==="pendiente")pen+=dinero(c.monto)});
+  const vis=ns.filter(n=>{const c=cobroDe(n);return COB_F==="todos"||c.estado===COB_F});
+  el.innerHTML=`<div class="card"><div class="row"><div><label for="cbMes">Mes</label><input type="month" id="cbMes" value="${COB_MES}"></div><div><label for="cbF">Mostrar</label><select id="cbF"><option value="todos">Todos</option><option value="pendiente"${COB_F==="pendiente"?" selected":""}>Pendientes</option><option value="pagado"${COB_F==="pagado"?" selected":""}>Pagados</option></select></div></div>
+   <div class="cb-res"><div><small>Cobrado</small><b>${fmt(cob)}</b></div><div><small>Pendiente</small><b class="cb-pen">${fmt(pen)}</b></div><div><small>Servicios</small><b>${ns.length}</b></div></div></div>
+   <div class="card">${vis.map(n=>{const c=cobroDe(n);return `<button type="button" class="cb-fila" data-cobro="${esc(n.id)}"><span class="cb-tx"><b>${esc(n.estudiante||"[Sin nombre]")}</b><small>${esc(fechaCorta(n.fecha))} · ${esc(n.tipoLabel||"Servicio")}</small></span><span class="cb-mo"><b>${fmt(c.monto)}</b><small class="cb-e cb-${c.estado}">${c.estado==="pagado"?"Pagado":c.estado==="no"?"Sin cobro":"Pendiente"}</small></span></button>`}).join("")||'<div class="vacío">No hay servicios en este mes.</div>'}</div>`}
+document.addEventListener("change",e=>{if(e.target.id==="cbMes"){COB_MES=e.target.value||COB_MES;pintarCobros()}if(e.target.id==="cbF"){COB_F=e.target.value;pintarCobros()}});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-cobro]");if(b)modalCobro(b.dataset.cobro)});
+window.modalCobro=function(id){const ns=LS.get("ng_notas",[]);const n=ns.find(x=>x.id===id);if(!n)return;const c=cobroDe(n);
+  $("modalCont").innerHTML=`<h3>Cobro del servicio</h3><div class="hint">${esc(n.estudiante||"")} · ${esc(fechaLarga(n.fecha))} · ${esc(n.tipoLabel||"Servicio")}</div>
+   <div class="row"><div><label for="cbMonto">Monto (${esc(FACT.moneda)})</label><input id="cbMonto" inputmode="decimal" value="${esc(c.monto||"")}"></div>
+   <div><label for="cbEst">Estado</label><select id="cbEst"><option value="pendiente"${c.estado==="pendiente"?" selected":""}>Pendiente</option><option value="pagado"${c.estado==="pagado"?" selected":""}>Pagado</option><option value="no"${c.estado==="no"?" selected":""}>Sin cobro</option></select></div></div>
+   <div class="row"><div><label for="cbMet">Forma de pago</label><select id="cbMet"><option value="">—</option>${FACT.metodos.map(m=>`<option${m===c.metodo?" selected":""}>${esc(m)}</option>`).join("")}</select></div><div><label for="cbFec">Fecha de pago</label><input type="date" id="cbFec" value="${esc(c.fechaPago||"")}"></div></div>
+   ${c.recibo?`<div class="hint">Recibo núm. ${esc(c.recibo)}</div>`:""}
+   <div class="btns"><button class="btn" id="cbOk">Guardar</button><button class="btn sec" id="cbRec">Recibo en PDF</button><button class="btn sec" onclick="cerrarModal()">Cerrar</button></div>`;
+  $("cbEst").onchange=()=>{if($("cbEst").value==="pagado"&&!$("cbFec").value)$("cbFec").value=isoDe(new Date())};
+  const guardar=()=>{const l=LS.get("ng_notas",[]);const x=l.find(y=>y.id===id);if(!x)return null;x.cobro=Object.assign({},x.cobro||{},{monto:$("cbMonto").value.trim(),estado:$("cbEst").value,metodo:$("cbMet").value,fechaPago:$("cbFec").value});LS.set("ng_notas",l);return x};
+  $("cbOk").onclick=()=>{guardar();cerrarModal();toast("Cobro guardado");if(ACTUAL==="cobros")pintarCobros();document.querySelectorAll(".ehr-cobro").forEach(x=>x.remove());ponerCobro()};
+  $("cbRec").onclick=async()=>{const x=guardar();if(!x)return;if(!dinero(x.cobro.monto)){toast("Escribe el monto");return}
+    if(!x.cobro.recibo){x.cobro.recibo=FACT.prox;FACT.prox++;gFact();const l=LS.get("ng_notas",[]);const y=l.find(z=>z.id===id);y.cobro=x.cobro;LS.set("ng_notas",l)}
+    try{await reciboPDF(x)}catch(err){console.error(err);toast("No se pudo crear el recibo")}};
+  $("modal").hidden=false};
+async function reciboPDF(n){await cargarPDFLib();const {PDFDocument,StandardFonts,rgb}=PDFLib;const doc=await PDFDocument.create();const p=doc.addPage([612,792]);
+  const H=await doc.embedFont(StandardFonts.Helvetica),HB=await doc.embedFont(StandardFonts.HelveticaBold);const b64u=u=>Uint8Array.from(atob(u.split(",")[1]),c=>c.charCodeAt(0));
+  try{p.drawImage(await doc.embedPng(b64u(MEMBRETE_CAB)),{x:0,y:792-91.2,width:612,height:91.2});p.drawImage(await doc.embedPng(b64u(MEMBRETE_PIE)),{x:0,y:0,width:612,height:30.7})}catch(e){}
+  const T=s=>PDF_TXT(String(s||""));const az=rgb(.04,.12,.31),gr=rgb(.4,.4,.45),ng=rgb(.08,.08,.08);let y=650;const c=n.cobro;
+  p.drawText(T("Recibo de pago"),{x:72,y,size:22,font:HB,color:az});p.drawText(T("Núm. "+String(c.recibo).padStart(5,"0")),{x:430,y:y+4,size:12,font:HB,color:az});y-=40;
+  const fila=(l,v)=>{p.drawText(T(l),{x:72,y,size:10,font:H,color:gr});p.drawText(T(v),{x:210,y,size:12,font:H,color:ng});p.drawLine({start:{x:72,y:y-8},end:{x:540,y:y-8},thickness:.5,color:rgb(.88,.9,.93)});y-=30};
+  fila("Fecha del recibo",fechaLarga(c.fechaPago||isoDe(new Date())));fila("Recibido de",n.estudiante||"");fila("Servicio",(n.tipoLabel||"Servicio")+" · "+fechaLarga(n.fecha));fila("Forma de pago",c.metodo||"—");fila("Estado",c.estado==="pagado"?"Pagado":"Pendiente de pago");
+  y-=6;p.drawRectangle({x:72,y:y-18,width:468,height:40,color:rgb(.93,.95,.98)});p.drawText(T("Total"),{x:86,y:y-3,size:13,font:HB,color:az});const tot=T(fmt(c.monto));p.drawText(tot,{x:526-HB.widthOfTextAtSize(tot,16),y:y-4,size:16,font:HB,color:az});y-=80;
+  p.drawLine({start:{x:72,y},end:{x:300,y},thickness:.7,color:ng});y-=14;p.drawText(T(cfg.nombre||""),{x:72,y,size:10,font:HB,color:ng});y-=13;if(puestoLic())p.drawText(T(puestoLic()),{x:72,y,size:9,font:H,color:gr});
+  if(FACT.pie)p.drawText(T(FACT.pie),{x:72,y:70,size:10,font:H,color:gr});
+  const bytes=await doc.save();descargar(`Recibo_${String(c.recibo).padStart(5,"0")}_${nombreArch(n.estudiante||"servicio")}.pdf`,bytes,"application/pdf");toast("Recibo creado")}
+// Botón de cobro dentro de la nota
+function ponerCobro(){if(!FACT.activa)return;document.querySelectorAll(".ehr-tools").forEach(t=>{if(t.nextElementSibling&&t.nextElementSibling.classList.contains("ehr-cobro"))return;const b=t.querySelector("[data-id]");if(!b)return;const n=LS.get("ng_notas",[]).find(x=>x.id===b.dataset.id);if(!n)return;const c=cobroDe(n);
+  t.insertAdjacentHTML("afterend",`<button type="button" class="ehr-cobro cb-${c.estado}" data-cobro="${esc(n.id)}">${svg("cobros")}<span>Cobro: <b>${fmt(c.monto)}</b> · ${c.estado==="pagado"?"Pagado":c.estado==="no"?"Sin cobro":"Pendiente"}</span></button>`)})}
+new MutationObserver(()=>{clearTimeout(window._pcT);window._pcT=setTimeout(ponerCobro,30)}).observe(document.body,{childList:true,subtree:true});
+pintarMenu();window.addEventListener("load",()=>setTimeout(pintarMenu,2500));
+})();
 </script>
 </body>
 </html>
