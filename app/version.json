@@ -1,7 +1,7 @@
 {
- "versionCode": 9,
- "versionName": "1.8",
+ "versionCode": 10,
+ "versionName": "1.9",
  "url": "https://luigito-dev.github.io/notas-general/app/Notas-General.apk",
- "notas": "Configuración más sencilla en 4 grupos. La app pregunta primero tu profesión. Nuevo: tarifas, cobros y recibos en PDF con tu membrete.",
+ "notas": "Editor de informes tipo hoja (añadir y quitar columnas y filas, cambiar números, gráfica, Word/PDF/Excel), barra de abajo editable, menú Más nuevo, gráfica circular y estado De alta.",
  "fecha": "2026-12-27"
 }
