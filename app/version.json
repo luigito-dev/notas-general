@@ -1,7 +1,7 @@
 {
- "versionCode": 8,
- "versionName": "1.7",
+ "versionCode": 9,
+ "versionName": "1.8",
  "url": "https://luigito-dev.github.io/notas-general/app/Notas-General.apk",
- "notas": "Nuevo cuestionario de motivo de referido en Terapias, Trabajo social y Escolar. Sube tus propios documentos y escoge mostrar solo los tuyos.",
+ "notas": "Configuración más sencilla en 4 grupos. La app pregunta primero tu profesión. Nuevo: tarifas, cobros y recibos en PDF con tu membrete.",
  "fecha": "2026-12-27"
 }
