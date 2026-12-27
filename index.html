@@ -6194,6 +6194,127 @@ try{if(PERFIL.area==="salud"){DOC_T=null;renderDocs()}}catch(e){}
 })();
 </script>
 <script>
+// ===================== ESCOLAR: DOCUMENTOS COMPLETOS =====================
+(function(){
+const PAS="En caso de emergencia, llame al 911. También puede llamar a la Línea PAS (Primera Ayuda Psicosocial) al 1-800-981-0023, disponible las 24 horas, o al 988.";
+const CONF="La consejería escolar es confidencial. La información solo se comparte sin permiso cuando la ley lo requiere: si hay riesgo de que el estudiante se haga daño o le haga daño a otra persona; si hay sospecha de maltrato, negligencia o abuso sexual, que se debe informar al Departamento de la Familia según la Ley 57-2023; o si un tribunal lo ordena. El consejero también puede compartir con el personal escolar la información necesaria para ayudar al estudiante.";
+const AREAS_N=["Académica","Conducta","Asistencia","Emocional","Social","Familiar","Vocacional","Otro"];
+const t=p=>({t:"txt",p});
+const firmaEnc={l:"Firma del padre, madre o encargado",t:"text"};
+FORMS_AREA.escolar={
+"hoja de referido a consejeria":{t:"Hoja de referido a consejería",c:[
+ {l:"Grado y grupo",t:"text",half:1},{l:"Fecha del referido",t:"fecha",half:1},{l:"Referido por",t:"op",o:["Maestro o maestra","Padre, madre o encargado","El propio estudiante","Director o directora","Otro personal"]},{l:"Nombre de quien refiere",t:"text",half:1},{l:"Materia o clase (si aplica)",t:"text",half:1},
+ {l:"Motivo del referido",t:"multi",o:AREAS_N},{l:"Describa la situación (qué ha observado, desde cuándo y con qué frecuencia)",t:"area"},{l:"Lo que ya se ha intentado para ayudar al estudiante",t:"area"},
+ {l:"¿Se ha comunicado con la familia?",t:"sino"},{l:"Urgencia",t:"op",o:["Rutina","Prioritario","Urgente: posible riesgo para la seguridad"]},
+ t("Si hay riesgo inmediato para la seguridad del estudiante o de otras personas, no espere: comuníquese de inmediato con el consejero o la dirección escolar.")]},
+"consentimiento del padre, madre o encargado":{t:"Consentimiento del padre, madre o encargado para servicios de consejería",c:[
+ t("La consejería escolar ayuda al estudiante en su desarrollo académico, personal, social y vocacional. Los servicios pueden incluir: reuniones individuales o en grupos pequeños, orientación académica y vocacional, actividades en el salón, coordinación con maestros y otro personal de la escuela, y referidos a servicios fuera de la escuela cuando sea necesario."),
+ t(CONF),t("Usted puede pedir información sobre los servicios que recibe su hijo o hija y puede retirar este permiso en cualquier momento, por escrito."),
+ {l:"Nombre del padre, madre o encargado",t:"text"},{l:"Relación con el estudiante",t:"op",o:["Madre","Padre","Encargado","Tutor legal","Otro"]},{l:"Teléfono",t:"text",half:1},{l:"Correo electrónico",t:"text",half:1},
+ {l:"Servicios que autoriza",t:"multi",o:["Consejería individual","Consejería en grupo pequeño","Orientación académica y vocacional","Coordinación con maestros","Referidos a servicios externos"]},
+ {l:"Autoriza los servicios de consejería",t:"sino"},firmaEnc]},
+"asentimiento del estudiante":{t:"Asentimiento del estudiante",c:[
+ t("La consejera o el consejero de la escuela está para escucharte y ayudarte con tus clases, tus amistades, tu familia, lo que sientes y tus planes para el futuro."),
+ t("Lo que hablemos es privado. Solo se lo diría a otras personas si alguien te está haciendo daño, si tú pudieras hacerte daño o si pudieras hacerle daño a alguien. Si eso pasa, primero lo hablaríamos contigo."),
+ t("Puedes preguntar lo que quieras, decir si algo no te gusta y pedir hablar con el consejero cuando lo necesites."),
+ {l:"Grado",t:"text",half:1},{l:"Edad",t:"text",half:1},{l:"Entiende lo que se le explicó",t:"sino"},{l:"Quiere recibir el servicio",t:"sino"}]},
+"hoja de informacion del estudiante":{t:"Hoja de información del estudiante",c:[
+ {l:"Grado y grupo",t:"text",half:1},{l:"Fecha de nacimiento",t:"fecha",half:1},{l:"Dirección",t:"text"},{l:"Teléfono del hogar",t:"text",half:1},{l:"Correo de la familia",t:"text",half:1},
+ {l:"Personas con quienes vive (nombre, relación y edad)",t:"lista",n:5},{l:"Encargado principal",t:"text",half:1},{l:"Teléfono del encargado",t:"text",half:1},{l:"Contacto de emergencia",t:"text"},
+ {l:"Condiciones de salud o alergias",t:"area"},{l:"¿Recibe servicios de educación especial o acomodos?",t:"op",o:["No","Educación especial","Acomodos razonables","En proceso de evaluación"]},
+ {l:"Materias que más le gustan",t:"text",half:1},{l:"Materias que se le hacen difíciles",t:"text",half:1},{l:"Intereses, deportes o actividades",t:"text"},{l:"Metas o lo que quiere estudiar o hacer en el futuro",t:"area"}]},
+"citacion a padres o encargados":{t:"Citación a padres o encargados",c:[
+ {l:"Fecha de la cita",t:"fecha",half:1},{l:"Hora",t:"text",half:1},{l:"Lugar",t:"text",half:1},{l:"Modalidad",t:"op",o:["Presencial","Virtual","Telefónica"],half:1},{l:"Motivo de la reunión",t:"area"},
+ t("Su presencia es importante para apoyar el progreso de su hijo o hija. Si no puede asistir en la fecha indicada, comuníquese con la oficina de consejería para coordinar otra fecha."),
+ {l:"Fecha en que se envió la citación",t:"fecha",half:1},{l:"Medio",t:"op",o:["Entregada al estudiante","Correo electrónico","Llamada","Mensaje"],half:1}]},
+"registro de reunion con padres o encargados":{t:"Registro de reunión con padres o encargados",c:[
+ {l:"Fecha",t:"fecha",half:1},{l:"Modalidad",t:"op",o:["Presencial","Virtual","Telefónica"],half:1},{l:"Personas presentes (nombre y rol)",t:"lista",n:5},{l:"Asuntos discutidos",t:"area"},{l:"Fortalezas del estudiante que se mencionaron",t:"area"},
+ {l:"Acuerdos (qué, quién y para cuándo)",t:"lista",n:4},{l:"Próxima reunión o seguimiento",t:"fecha"},firmaEnc]},
+"registro de contactos con la familia":{t:"Registro de contactos con la familia",c:[
+ {l:"Contactos (fecha, medio, con quién y resumen)",t:"lista",n:8},{l:"Resultado y próximos pasos",t:"area"}]},
+"plan de intervencion academica":{t:"Plan de intervención académica",c:[
+ {l:"Grado",t:"text",half:1},{l:"Fecha del plan",t:"fecha",half:1},{l:"Materias con dificultad y nota actual",t:"lista",n:4},{l:"Posibles causas",t:"multi",o:["Ausencias","Tareas sin entregar","Dificultad con el contenido","Organización del tiempo","Situación personal o familiar","Necesita evaluación","Otro"]},
+ {l:"Metas (qué nota o resultado se espera y para cuándo)",t:"lista",n:3},{l:"Estrategias y apoyos (tutorías, horario de estudio, acomodos)",t:"area"},
+ {l:"Responsables",t:"multi",o:["Estudiante","Familia","Maestros","Consejero","Otro"]},{l:"Fecha de revisión",t:"fecha"},{l:"El estudiante participó y está de acuerdo",t:"sino"},firmaEnc]},
+"contrato de compromiso academico":{t:"Contrato de compromiso académico",c:[
+ t("Este contrato es un acuerdo entre el estudiante, su familia y la escuela para mejorar su aprovechamiento académico."),
+ {l:"Me comprometo a (estudiante)",t:"lista",n:4},{l:"La familia se compromete a",t:"lista",n:3},{l:"La escuela se compromete a",t:"lista",n:3},
+ {l:"Reconocimiento al cumplir",t:"text"},{l:"Vigencia",t:"text",half:1},{l:"Fecha de revisión",t:"fecha",half:1},firmaEnc,{l:"Firma del maestro o maestra (si aplica)",t:"text"}]},
+"inventario de intereses vocacionales":{t:"Inventario de intereses vocacionales y plan postsecundario",c:[
+ {l:"Grado",t:"text",half:1},{l:"Promedio general",t:"text",half:1},{l:"Áreas que me interesan",t:"multi",o:["Ciencias y salud","Tecnología e ingeniería","Negocios","Arte y diseño","Educación","Servicio social","Leyes y seguridad","Oficios técnicos","Deportes","Comunicaciones"]},
+ {l:"Mis fortalezas y habilidades",t:"area"},{l:"Carreras u ocupaciones que me interesan",t:"lista",n:3},{l:"Después de graduarme quiero",t:"op",o:["Universidad","Instituto técnico","Fuerzas Armadas","Trabajar","Emprender","No lo sé todavía"]},
+ {l:"Requisitos que necesito (cursos, pruebas, documentos)",t:"area"},{l:"Pasos para este año (qué y para cuándo)",t:"lista",n:4},{l:"Fechas importantes (solicitudes, pruebas de admisión, ayudas económicas)",t:"area"}]},
+"seguimiento de asistencia":{t:"Seguimiento de asistencia",c:[
+ {l:"Período",t:"text",half:1},{l:"Ausencias",t:"text",half:1},{l:"Tardanzas",t:"text",half:1},{l:"Ausencias justificadas",t:"text",half:1},
+ {l:"Razones que se identificaron",t:"multi",o:["Salud","Transportación","Situación familiar","Evita la escuela","Trabajo","Acoso escolar","Otro"]},
+ {l:"Contactos con la familia (fecha y resultado)",t:"lista",n:4},{l:"Plan para mejorar la asistencia",t:"area"},{l:"¿Requiere referido a otro servicio?",t:"sino"},{l:"Fecha de revisión",t:"fecha"}]},
+"informe de incidente":{t:"Informe de incidente",c:[
+ {l:"Fecha del incidente",t:"fecha",half:1},{l:"Hora",t:"text",half:1},{l:"Lugar",t:"text"},{l:"Estudiantes involucrados (nombre y grado)",t:"lista",n:4},{l:"Testigos",t:"lista",n:3},
+ {l:"Tipo de incidente",t:"multi",o:["Pelea o agresión","Amenaza","Acoso o intimidación","Uso de redes sociales","Daño a la propiedad","Uso de sustancias","Situación emocional","Otro"]},
+ {l:"Descripción de lo ocurrido (hechos, sin opiniones)",t:"area"},{l:"Acciones inmediatas que se tomaron",t:"area"},{l:"¿Hubo lesiones?",t:"sino"},
+ {l:"Se notificó a",t:"multi",o:["Padres o encargados","Dirección escolar","Enfermería","Policía","Departamento de la Familia","Otro"]},{l:"Seguimiento recomendado",t:"area"},{l:"Persona que informa",t:"text"}]},
+"plan de intervencion de conducta":{t:"Plan de intervención de conducta",c:[
+ {l:"Conducta que preocupa (descríbala de forma observable)",t:"area"},{l:"¿Cuándo y dónde ocurre más?",t:"area"},{l:"¿Qué pasa antes de la conducta?",t:"area"},{l:"¿Qué consigue o evita el estudiante con esa conducta?",t:"area"},
+ {l:"Conducta que se quiere fortalecer en su lugar",t:"area"},{l:"Estrategias de prevención",t:"area"},{l:"Cómo se reconocerá la conducta positiva",t:"area"},{l:"Qué hacer si la conducta ocurre",t:"area"},
+ {l:"Responsables",t:"text"},{l:"Fecha de revisión",t:"fecha",half:1},{l:"Duración del plan",t:"text",half:1},firmaEnc]},
+"contrato de conducta":{t:"Contrato de conducta",c:[
+ t("Este contrato es un acuerdo para apoyar al estudiante a mejorar su conducta en la escuela."),
+ {l:"Conductas que me comprometo a mostrar",t:"lista",n:3},{l:"Apoyos que recibiré",t:"area"},{l:"Reconocimientos al cumplir",t:"area"},{l:"Consecuencias si no cumplo",t:"area"},
+ {l:"Cómo se medirá el progreso",t:"text"},{l:"Vigencia",t:"text",half:1},{l:"Fecha de revisión",t:"fecha",half:1},firmaEnc,{l:"Firma del maestro o maestra",t:"text"}]},
+"registro de mediacion de conflictos":{t:"Registro de mediación de conflictos entre estudiantes",c:[
+ t("La mediación es voluntaria. Las partes se comprometen a escucharse sin interrumpir, hablar con respeto, decir la verdad y buscar una solución juntos. La mediación no se usa en casos de acoso escolar, violencia grave ni situaciones de riesgo."),
+ {l:"Estudiantes participantes (nombre y grado)",t:"lista",n:3},{l:"Descripción del conflicto (según cada parte)",t:"area"},{l:"Cómo se sintió cada parte",t:"area"},
+ {l:"Acuerdos a los que llegaron",t:"lista",n:4},{l:"Todas las partes aceptan los acuerdos",t:"sino"},{l:"Fecha de seguimiento",t:"fecha"},{l:"Firmas de los estudiantes participantes",t:"lista",n:3}]},
+"documentacion de acoso escolar (bullying)":{t:"Documentación de acoso escolar (bullying)",c:[
+ t("La Ley 85-2017, conocida como Ley Alexander Santiago Martínez, prohíbe el hostigamiento e intimidación (bullying) en las escuelas públicas y privadas de Puerto Rico, incluido el que ocurre por medios electrónicos (cyberbullying). El bullying es un patrón de conducta que se repite en más de una ocasión, no un incidente aislado. Siga el protocolo de su escuela."),
+ {l:"Fecha en que se informó",t:"fecha",half:1},{l:"Informado por",t:"text",half:1},{l:"Estudiante afectado (grado)",t:"text"},{l:"Estudiantes señalados (nombre y grado)",t:"lista",n:3},
+ {l:"Tipo de acoso",t:"multi",o:["Físico","Verbal","Social o de exclusión","Cibernético","Sexual","Por discrimen","Otro"]},{l:"Incidentes (fecha, lugar y descripción)",t:"lista",n:5},{l:"Testigos y evidencia (mensajes, fotos, capturas)",t:"area"},
+ {l:"Medidas de protección inmediatas para el estudiante afectado",t:"area"},{l:"Se notificó a la familia del estudiante afectado",t:"sino"},{l:"Se notificó a la familia de los estudiantes señalados",t:"sino"},{l:"Se notificó a la dirección escolar",t:"sino"},
+ {l:"Intervenciones y referidos",t:"area"},{l:"Fechas de seguimiento",t:"lista",n:3}]},
+"cernimiento de riesgo y plan de seguridad":{t:"Cernimiento de riesgo y plan de seguridad del estudiante",c:[
+ {l:"Cómo se identificó la preocupación",t:"op",o:["Lo dijo el estudiante","Lo informó un compañero","Lo informó un maestro","Lo informó la familia","Redes sociales o escritos","Otro"]},
+ {l:"Pensamientos de muerte o de hacerse daño",t:"op",o:["No","En el pasado","Actualmente"]},{l:"Tiene un plan o intención",t:"sino"},{l:"Tiene acceso a medios para hacerse daño",t:"sino"},{l:"Intentos anteriores",t:"sino"},{l:"Riesgo de hacer daño a otras personas",t:"sino"},
+ {l:"Nivel de riesgo",t:"op",o:["Bajo","Moderado","Alto"]},{l:"Acciones tomadas",t:"multi",o:["Supervisión continua del estudiante","Se notificó a la familia","Se notificó a la dirección","Referido a evaluación de salud mental","Se llamó a la Línea PAS o al 911","Otro"]},
+ t("Plan de seguridad (se completa junto al estudiante):"),{l:"1. Señales que me avisan que no estoy bien",t:"lista",n:3},{l:"2. Cosas que puedo hacer para calmarme",t:"lista",n:3},
+ {l:"3. Adultos de la escuela a quienes puedo acudir",t:"lista",n:2},{l:"4. Personas de mi familia o amistades a quienes puedo llamar",t:"lista",n:3},t("5. Líneas de ayuda: Línea PAS 1-800-981-0023 (24 horas) · 988 · Emergencias 911"),{l:"6. Razones importantes para mí",t:"area"}]},
+"notificacion a los padres por situacion de riesgo":{t:"Notificación a los padres o encargados por una situación de riesgo",c:[
+ {l:"Fecha y hora de la notificación",t:"text"},{l:"Persona notificada y relación",t:"text",half:1},{l:"Medio",t:"op",o:["En persona","Llamada","Virtual"],half:1},
+ t("Se le informó que, en el día de hoy, el estudiante expresó o mostró señales que indican una posible situación de riesgo para su seguridad. Por la seguridad del estudiante, se recomienda que reciba una evaluación de salud mental lo antes posible y que se supervise de cerca."),
+ {l:"Situación observada",t:"area"},{l:"Recomendaciones que se dieron a la familia",t:"multi",o:["Evaluación de salud mental el mismo día","Retirar o asegurar medicamentos, armas u objetos peligrosos","Supervisión continua","Llamar a la Línea PAS o al 911 si empeora","Coordinar cita de seguimiento con consejería"]},
+ {l:"Recursos entregados",t:"area"},t(PAS),{l:"El estudiante salió de la escuela con",t:"text"},firmaEnc]},
+"registro interno de informe de maltrato":{t:"Registro interno de informe de maltrato al Departamento de la Familia",c:[
+ t("La Ley 57-2023 obliga a informar de inmediato cualquier sospecha de maltrato, negligencia o abuso sexual de un menor. No es necesario tener pruebas: basta con la sospecha. Este registro es confidencial y se guarda aparte del expediente regular. No se comparte con la persona señalada."),
+ {l:"Fecha y hora en que surgió la sospecha",t:"text"},{l:"Cómo surgió (lo dijo el estudiante, se observó, lo informó otra persona)",t:"area"},{l:"Lo que el estudiante dijo, con sus propias palabras",t:"area"},{l:"Señales observadas",t:"area"},
+ {l:"Fecha y hora del informe",t:"text",half:1},{l:"Medio del informe",t:"op",o:["Línea directa del Departamento de la Familia","Policía","Otro"],half:1},{l:"Número de referido o querella",t:"text"},{l:"Nombre del funcionario que recibió el informe",t:"text"},
+ {l:"Se notificó a la dirección escolar",t:"sino"},{l:"Medidas de protección para el estudiante",t:"area"}]},
+"hoja de referido a servicios externos":{t:"Hoja de referido a servicios externos",c:[
+ {l:"Servicio o agencia",t:"text"},{l:"Tipo de servicio",t:"op",o:["Salud mental","Médico","Trabajo social","Tutoría","Evaluación especializada","Programa comunitario","Otro"]},{l:"Persona contacto",t:"text",half:1},{l:"Teléfono",t:"text",half:1},
+ {l:"Razón del referido",t:"area"},{l:"Información que se envía",t:"area"},{l:"El padre, madre o encargado autorizó el referido",t:"sino"},{l:"Fecha de seguimiento",t:"fecha"}]},
+"autorizacion para divulgar informacion":{t:"Autorización para divulgar información del expediente escolar",c:[
+ t("La Ley de Derechos Educativos y Privacidad Familiar (FERPA) protege los expedientes educativos. La escuela necesita un permiso escrito del padre, madre o encargado para compartir información del estudiante con otras personas o entidades, salvo las excepciones que establece la ley. Cuando el estudiante cumple 18 años, estos derechos pasan al estudiante."),
+ {l:"Persona o entidad que recibirá la información",t:"text"},{l:"Dirección, teléfono o correo",t:"text"},
+ {l:"Información que se puede compartir",t:"multi",o:["Asistencia","Calificaciones","Conducta","Informes de consejería","Plan de intervención","Evaluaciones","Otro"]},{l:"Propósito",t:"text"},{l:"Esta autorización vence el",t:"text"},
+ t("Puedo cancelar esta autorización en cualquier momento por escrito. La cancelación no afecta la información que ya se compartió."),{l:"Nombre del padre, madre, encargado o estudiante de 18 años o más",t:"text"},firmaEnc]},
+"referido para evaluacion de servicios especiales":{t:"Referido para evaluación de servicios especiales",c:[
+ {l:"Grado",t:"text",half:1},{l:"Edad",t:"text",half:1},{l:"Tipo de evaluación que se solicita",t:"multi",o:["Educación especial","Acomodos razonables (Sección 504)","Habla y lenguaje","Psicológica o psicoeducativa","Terapia ocupacional","Otra"]},
+ {l:"Áreas de preocupación",t:"multi",o:["Lectura","Escritura","Matemáticas","Atención","Conducta","Comunicación","Destrezas motoras","Emocional","Social"]},{l:"Descripción de las dificultades",t:"area"},{l:"Intervenciones que ya se han intentado y resultados",t:"area"},
+ {l:"Calificaciones y asistencia recientes",t:"area"},{l:"La familia está de acuerdo con el referido",t:"sino"},firmaEnc]},
+"resumen de cierre de caso":{t:"Resumen de cierre de caso",c:[
+ {l:"Fecha de inicio",t:"fecha",half:1},{l:"Fecha de cierre",t:"fecha",half:1},{l:"Motivo inicial",t:"multi",o:AREAS_N},{l:"Servicios ofrecidos",t:"area"},{l:"Logros y progreso",t:"area"},
+ {l:"Razón del cierre",t:"op",o:["Metas logradas","Traslado de escuela","Referido a otro servicio","Decisión de la familia","Graduación","Otro"]},{l:"Recomendaciones para el estudiante, la familia y los maestros",t:"area"},{l:"Se informó a la familia del cierre",t:"sino"}]}};
+LISTAS_AREA.escolar={
+ "inicio de servicios":["Hoja de referido a consejería","Consentimiento del padre, madre o encargado","Asentimiento del estudiante","Hoja de información del estudiante"],
+ "familia":["Citación a padres o encargados","Registro de reunión con padres o encargados","Registro de contactos con la familia"],
+ "académico y vocacional":["Plan de intervención académica","Contrato de compromiso académico","Inventario de intereses vocacionales","Seguimiento de asistencia"],
+ "conducta y convivencia":["Informe de incidente","Plan de intervención de conducta","Contrato de conducta","Registro de mediación de conflictos","Documentación de acoso escolar (bullying)"],
+ "seguridad y crisis":["Cernimiento de riesgo y plan de seguridad","Notificación a los padres por situación de riesgo","Registro interno de informe de maltrato"],
+ "referidos":["Hoja de referido a servicios externos","Autorización para divulgar información","Referido para evaluación de servicios especiales"],
+ "cierre":["Resumen de cierre de caso"]};
+Object.keys(LISTAS_AREA.escolar).forEach(k=>{TIPO_NOM[k]=TIPO_NOM[k]||k});
+try{if(PERFIL.area==="escolar"){DOC_T=null;renderDocs()}}catch(e){}
+})();
+</script>
+<script>
 // ===================== MI MEMBRETE (logo y datos propios en los documentos) =====================
 const MB_NOTAS={cab:MEMBRETE_CAB,pie:MEMBRETE_PIE};
 let MB=LS.get("ng_membrete",{modo:"notas"});
