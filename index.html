@@ -1228,6 +1228,7 @@ body:not(.area-univ) label[for=nnAnio],body:not(.area-univ) #nnAnio,body:not(.ar
 body:not(.area-univ):not(.area-escolar) .nn-cu,body:not(.area-univ) .nn-se,body:not(.area-univ):not(.area-escolar) div:has(>div>#arCurso),body.area-escolar div:has(>#arSec),body:not(.area-univ) label:has(+#qsServ),body:not(.area-univ) #qsServ,body:not(.area-univ) .xl-tab th:nth-child(4),body:not(.area-univ) .xl-tab td:nth-child(4),body:not(.area-univ) label[for=xdTrim],body:not(.area-univ) #xdTrim{display:none!important}
 .fm-txt,.hj-txt{line-height:1.5;color:var(--ink);margin:8px 0;font-size:14px}body:not(.area-univ) .solo-univ{display:none!important}.ar-ges{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0}
 .mb-ops{display:flex;gap:16px;flex-wrap:wrap;margin:8px 0}.mb-prev{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#fff;margin:6px 0 12px;max-width:520px}.mb-prev img{display:block;width:100%}.mb-hoja{height:70px;background:repeating-linear-gradient(#fff 0 14px,#EEF1F5 14px 16px);margin:6px 7%}.mb-paso{border:1px dashed var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.mis-docs-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 10px;padding:10px 12px;border-radius:12px;background:var(--tinte)}
 </style>
 </head>
 <body class="tema-pupr">
@@ -6420,6 +6421,77 @@ LISTAS_AREA.social={
  "seguimiento y cierre":["Revisión del plan de servicios","Resumen de cierre de caso","Carta de cierre de caso"]};
 Object.keys(LISTAS_AREA.social).forEach(k=>{TIPO_NOM[k]=TIPO_NOM[k]||k});
 try{if(PERFIL.area==="social"){DOC_T=null;renderDocs()}}catch(e){}
+})();
+</script>
+<script>
+// ===================== MOTIVO DE REFERIDO + MIS DOCUMENTOS =====================
+(function(){
+const t=p=>({t:"txt",p});
+const DESDE=["Menos de un mes","De 1 a 6 meses","De 6 meses a un año","Más de un año"];
+const HOR={l:"Mejor horario para comunicarnos",t:"multi",o:["Mañana","Tarde","Noche","Sábados"]};
+const NOM="Cuestionario de motivo de referido";
+FORMS_AREA.salud["cuestionario de motivo de referido"]={t:"Cuestionario de motivo de referido",c:[
+ t("Este cuestionario nos ayuda a conocer qué le trae a buscar ayuda y qué espera de los servicios. Conteste con sus propias palabras; no hay respuestas correctas o incorrectas."),
+ {l:"¿Quién le refirió?",t:"op",o:["Por iniciativa propia","Médico","Escuela o universidad","Tribunal o agencia","Familiar o amistad","Otro profesional","Otro"]},{l:"Nombre y contacto de quien refiere (si aplica)",t:"text"},
+ {l:"Servicio que busca",t:"op",o:["Terapia individual","Terapia de pareja","Terapia de familia","Terapia de grupo","No estoy seguro"]},
+ {l:"¿Qué le motivó a buscar ayuda en este momento?",t:"area"},{l:"Describa la situación o preocupación principal",t:"area"},{l:"¿Desde cuándo ocurre?",t:"op",o:DESDE},
+ {l:"¿En qué áreas de su vida le afecta?",t:"multi",o:["Trabajo o estudios","Relación de pareja","Familia","Hijos","Salud física","Sueño","Estado de ánimo","Vida social","Economía","Otro"]},
+ {l:"¿Qué tanto le afecta hoy? (1 = poco, 10 = muchísimo)",t:"op",o:["1","2","3","4","5","6","7","8","9","10"]},{l:"¿Qué ha intentado para manejarlo y qué le ha funcionado?",t:"area"},
+ {l:"¿Qué espera lograr con la terapia?",t:"area"},{l:"¿Cómo sabría que la terapia le está ayudando? ¿Qué sería diferente?",t:"area"},
+ {l:"Si es pareja o familia: ¿quiénes participarían y están de acuerdo en venir?",t:"area"},{l:"¿Hay situaciones de violencia o de riesgo en su hogar?",t:"sino"},
+ {l:"¿Tiene alguna preocupación sobre comenzar la terapia?",t:"area"},{l:"Prefiere",t:"op",o:["Presencial","Virtual","Cualquiera"]},HOR]};
+FORMS_AREA.social["cuestionario de motivo de referido"]={t:"Cuestionario de motivo de referido",c:[
+ t("Este cuestionario nos ayuda a conocer su situación, sus necesidades y lo que espera de nuestros servicios."),
+ {l:"¿Quién le refirió?",t:"op",o:["Por iniciativa propia","Agencia de gobierno","Escuela","Hospital o médico","Tribunal","Organización comunitaria","Familiar o vecino","Otro"]},{l:"Nombre y contacto de quien refiere (si aplica)",t:"text"},
+ {l:"Razón del referido según quien refiere",t:"area"},{l:"En sus propias palabras, ¿qué situación le trae?",t:"area"},{l:"¿Desde cuándo ocurre?",t:"op",o:DESDE},
+ {l:"¿En qué necesita ayuda?",t:"multi",o:["Vivienda","Alimentos","Salud física","Salud mental","Empleo o ingresos","Educación","Transportación","Cuidado de niños","Cuidado de adultos mayores","Asuntos legales","Seguridad","Documentos o beneficios","Otro"]},
+ {l:"De todo lo anterior, ¿qué es lo más urgente para usted?",t:"text"},{l:"¿Quiénes en su hogar se ven afectados?",t:"area"},{l:"¿Qué ayudas o servicios ha recibido antes?",t:"area"},
+ {l:"¿Qué espera de nuestros servicios?",t:"area"},{l:"¿Hay alguna situación de riesgo inmediato para usted o alguien de su hogar?",t:"sino"},{l:"Si contestó que sí, explique",t:"area"},
+ {l:"¿Cómo prefiere que le contactemos?",t:"op",o:["Llamada","Mensaje de texto","Correo electrónico","Visita"]},HOR]};
+FORMS_AREA.escolar["cuestionario de motivo de referido"]={t:"Cuestionario de motivo de referido",c:[
+ t("Este cuestionario nos ayuda a entender qué está pasando y cómo podemos apoyar al estudiante. La primera parte la contesta el estudiante y la segunda, el padre, madre o encargado."),
+ {l:"¿Quién refirió al estudiante?",t:"op",o:["El propio estudiante","Padre, madre o encargado","Maestro o maestra","Director o directora","Otro"]},{l:"Grado y grupo",t:"text"},
+ t("Para el estudiante:"),{l:"¿Por qué crees que viniste a consejería?",t:"area"},{l:"¿Qué es lo que más te preocupa ahora?",t:"area"},
+ {l:"¿Con qué te gustaría recibir ayuda?",t:"multi",o:["Mis clases o notas","Organizarme y estudiar","Mis amistades","Mi familia","Cómo me siento","Situaciones en la escuela","Mi futuro o carrera","Otro"]},
+ {l:"¿Qué te gustaría que cambiara?",t:"area"},{l:"¿Hay algún adulto en quien confíes?",t:"text"},
+ t("Para el padre, madre o encargado:"),{l:"¿Qué le preocupa del estudiante?",t:"area"},{l:"¿Desde cuándo lo nota?",t:"op",o:DESDE},
+ {l:"¿En qué áreas lo ve afectado?",t:"multi",o:["Calificaciones","Conducta","Asistencia","Amistades","Estado de ánimo","En el hogar","Uso del celular o redes","Otro"]},
+ {l:"¿Qué han intentado en el hogar?",t:"area"},{l:"¿Qué espera del servicio de consejería?",t:"area"},{l:"¿Ha ocurrido algún cambio reciente en la familia?",t:"area"},HOR]};
+["salud","social","escolar"].forEach(a=>{const L=LISTAS_AREA[a];const k=Object.keys(L)[0];if(!L[k].includes(NOM))L[k].unshift(NOM);
+  const guard=LS.get("ng_listasDoc_"+a,null);if(guard&&!LS.get("ng_motivoRef_"+a,false)){const k2=Object.keys(guard)[0];if(k2&&!Object.values(guard).flat().includes(NOM)){guard[k2].unshift(NOM);LS.set("ng_listasDoc_"+a,guard)}LS.set("ng_motivoRef_"+a,true)}});
+
+// ---- Mis documentos: subir con nombre y sección; mostrar solo los míos ----
+let MIS_DOCS=new Set();TIPO_NOM["mis documentos"]="mis documentos";
+const soloMios=()=>!!LS.get("ng_soloMios_"+PERFIL.area,false);
+const _ldFull=listasDoc,_glFull=guardarListas;
+listasDoc=function(){const L=_ldFull();if(!soloMios())return L;const o={};Object.entries(L).forEach(([k,v])=>{const f=v.filter(x=>MIS_DOCS.has(x));if(f.length)o[k]=f});return o};
+guardarListas=function(L,msg){if(soloMios()){const full=_ldFull(),out={};new Set([...Object.keys(full),...Object.keys(L)]).forEach(k=>{const vis=L[k]||[];const r=(full[k]||[]).filter(x=>!MIS_DOCS.has(x)||vis.includes(x));vis.forEach(x=>{if(!r.includes(x))r.push(x)});if(r.length||L[k])out[k]=r});L=out}return _glFull(L,msg)};
+async function refrescarMisDocs(){try{const keys=new Set((await adjTodos()).map(r=>r.notaId));MIS_DOCS=new Set(Object.values(_ldFull()).flat().filter(it=>keys.has(clavePlantilla(it))))}catch(e){}try{renderDocs()}catch(e){}try{renderListasEd()}catch(e){}pintarBarra()}
+const _rdM=renderDocs;renderDocs=function(){const r=_rdM.apply(this,arguments);if(soloMios()&&!Object.keys(listasDoc()).length){$("docTabs").innerHTML="";$("docLista").innerHTML='<div class="vacío">Todavía no has subido tus documentos. Toca <b>Subir mi documento</b>.</div>'}
+  document.querySelectorAll("#docLista .doc-tpl").forEach(s=>s.textContent="Mío");return r};
+function pintarBarra(){let b=$("misDocsBar");if(!b){$("docTabs").insertAdjacentHTML("beforebegin",'<div class="mis-docs-bar" id="misDocsBar"><button type="button" class="btn sec" id="misDocSubir">Subir mi documento</button><label class="chk"><input type="checkbox" id="misDocSolo"> Mostrar solo mis documentos</label><span class="hint" id="misDocCuenta" style="margin:0"></span></div>');b=$("misDocsBar")}
+  $("misDocSolo").checked=soloMios();const n=MIS_DOCS.size;$("misDocCuenta").textContent=n?`Has subido ${n} ${n===1?"documento":"documentos"}.`:""}
+function modalSubirMio(f){const L=_ldFull(),ks=Object.keys(L);const base=(f.name||"Mi documento").replace(/\.[a-z0-9]+$/i,"").replace(/[_-]+/g," ").trim();
+  $("modalCont").innerHTML=`<h3>Subir mi documento</h3><div class="hint">Archivo: <b>${esc(f.name||"")}</b>. Cuando lo uses, la app lo llena con los datos de la persona y le pone las firmas.</div>
+   <label for="mdNom">Nombre del documento</label><input id="mdNom" value="${esc(base.charAt(0).toUpperCase()+base.slice(1))}">
+   <label for="mdSec">¿En qué sección va?</label><select id="mdSec">${ks.map(k=>`<option value="${esc(k)}"${k===DOC_T?" selected":""}>${esc(nomLista(k))}</option>`).join("")}<option value="__mis">Mis documentos (sección nueva)</option></select>
+   <div class="hint" id="mdAviso" hidden></div>
+   <div class="btns"><button class="btn" id="mdOk">Guardar</button><button class="btn sec" onclick="cerrarModal()">Cancelar</button></div>`;
+  const avisa=()=>{const nom=$("mdNom").value.trim(),k=$("mdSec").value;const ex=k!=="__mis"&&(L[k]||[]).some(x=>sinAcento(x.toLowerCase())===sinAcento(nom.toLowerCase()));$("mdAviso").hidden=!ex;$("mdAviso").textContent=ex?"Ya hay un documento con ese nombre en esa sección. El tuyo lo sustituye: la app usará tu documento en su lugar.":""};
+  $("mdNom").oninput=avisa;$("mdSec").onchange=avisa;avisa();
+  $("mdOk").onclick=async()=>{const nom=$("mdNom").value.trim();if(!nom){toast("Escribe el nombre del documento");return}let k=$("mdSec").value;const L2=_ldFull();if(k==="__mis"){k="mis documentos";L2[k]=L2[k]||[]}
+    const ex=(L2[k]||[]).find(x=>sinAcento(x.toLowerCase())===sinAcento(nom.toLowerCase()));const item=ex||nom;if(!ex)L2[k].push(nom);_glFull(L2);
+    try{const vieja=await plantillaDe(item);if(vieja)await adjBorrar(vieja.id);await adjGuardar(f,clavePlantilla(item))}catch(e){console.error(e);toast("No se pudo guardar el documento");return}
+    DOC_T=k;cerrarModal();toast("Guardado: «"+item+"»");refrescarMisDocs()};
+  $("modal").hidden=false}
+const inp=document.createElement("input");inp.type="file";inp.accept="application/pdf,image/*";inp.hidden=true;document.body.appendChild(inp);
+inp.addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(!/pdf$|^image\//i.test(f.type)&&!/\.(pdf|jpe?g|png)$/i.test(f.name)){toast("Usa un PDF o una foto. Si lo tienes en Word, guárdalo como PDF.");return}modalSubirMio(f)});
+document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#misDocSubir"))inp.click()});
+document.addEventListener("change",e=>{if(e.target.id==="misDocSolo"){LS.set("ng_soloMios_"+PERFIL.area,e.target.checked);DOC_T=null;refrescarMisDocs();toast(e.target.checked?"Mostrando solo tus documentos":"Mostrando todos los documentos")}});
+// Al subir o quitar un documento desde otros lugares, se actualiza la lista
+{const _ag=adjGuardar;adjGuardar=async function(){const r=await _ag.apply(this,arguments);setTimeout(refrescarMisDocs,50);return r};
+ const _ab=adjBorrar;adjBorrar=async function(){const r=await _ab.apply(this,arguments);setTimeout(refrescarMisDocs,50);return r}}
+pintarBarra();refrescarMisDocs();
 })();
 </script>
 <script>
